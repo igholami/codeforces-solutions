@@ -1,0 +1,33 @@
+var
+        maxt,maxw,n,p,i,j,tw,tt,x:longint;
+        w,t:array[0..100]of integer;
+        b:array[1..100]of boolean;
+begin
+readln(n);
+for i:=1 to n do
+        read(t[i],w[i]);
+for i:=1 to n do
+begin
+        maxt:=0;
+        for j:=1 to n do
+                if (b[j]=false) and(w[j]<=tt)and(t[j]>t[maxt]) then
+                        maxt:=j;
+        maxw:=0;
+        for j:=1 to n do
+                if ((w[j]>w[maxw])or((w[j]=w[maxw])and(t[j]<t[maxw]))) and (b[j]=false) then
+                        maxw:=j;
+        if maxt<>0 then
+        begin
+                dec(tt,w[maxt]);
+                b[maxt]:=true;
+        end
+        else
+        if maxw<>0 then
+        begin
+                inc(tw,t[maxw]);
+                inc(tt,t[maxw]);
+                b[maxw]:=true;
+        end;
+end;
+writeln(tw);
+end.

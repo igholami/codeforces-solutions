@@ -1,0 +1,13 @@
+var n,i:integer;
+ans:real;
+a:array[1..100]of integer;
+begin
+read(n);
+ans:=0;
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+        ans:=ans+a[i];
+ans:=ans/n;
+write(ans:0:4);
+end.

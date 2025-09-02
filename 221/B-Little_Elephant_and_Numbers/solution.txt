@@ -1,0 +1,29 @@
+var x,i,ii,r,tt,iii,ans:longint;
+t,s:shortstring;
+begin
+read(x);
+r:=round(sqrt(x));
+str(x,t);
+for i:=1 to r do
+begin
+        if x mod i = 0 then
+        begin
+                tt:=0;
+                str(i,s);
+                for ii:=1 to length(s) do
+                        for iii:=1 to length(t) do
+                                if s[ii]=t[iii] then tt:=1;
+                if tt=1 then inc(ans);
+                if (x div i)<>i then
+                begin
+                tt:=0;
+                str(x div i,s);
+                for ii:=1 to length(s) do
+                        for iii:=1 to length(t) do
+                                if s[ii]=t[iii] then tt:=1;
+                if tt=1 then inc(ans);
+                end;
+         end;
+end;
+writeln(ans);
+end.

@@ -1,0 +1,17 @@
+var
+        n,i,ans,x:longint;
+        a:array[1..1000]of integer;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(x);
+        inc(a[x]);
+end;
+ans:=a[1];
+for i:=2 to 1000 do
+        if a[i]>ans then ans:=a[i];
+x:=n div 2;
+if n mod 2 = 1 then inc(x);
+if ans<=x then writeln('YES') else writeln('NO');
+end.

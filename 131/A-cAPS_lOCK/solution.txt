@@ -1,0 +1,19 @@
+var
+s:string[100];
+i,t,m:integer;
+begin
+readln(s);
+//if ord(s[0])>1 then
+t:=1;
+for i:=1 to ord(s[0]) do
+        if i>=2 then
+                if (ord(s[i])<=90)and(ord(s[i])>=65) then t:=t+1;
+if t=ord(s[0]) then
+for i:=1 to ord(s[0]) do
+begin
+        m:=ord(s[i]);
+        if (m<=90)and(m>=65) then write(chr(m+32));
+        if (m<=122)and(m>=97) then write(chr(m-32));
+end
+else write(s);
+end.

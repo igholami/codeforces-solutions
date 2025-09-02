@@ -1,0 +1,27 @@
+var
+i,ii,ans,n:longint;
+s:ansistring;
+begin
+readln(s);
+n:=length(s);
+while n>1 do
+begin
+        if s[n]='1' then
+        begin
+                for i:=n downto 1 do
+                begin
+                        if s[i]='1' then s[i]:='0'
+                        else
+                        begin
+                                s[i]:='1';
+                                break;
+                        end;
+                end;
+                inc(ans);
+        end;
+        inc(ans);
+        dec(n);
+        if n=2 then inc(ans);
+end;
+writeln(ans);
+end.

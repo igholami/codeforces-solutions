@@ -1,0 +1,7 @@
+var
+        i,n:longint;
+begin
+readln(n);
+for i:=n+1 to 2*n do
+        write(i, ' ');
+end.

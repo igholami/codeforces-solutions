@@ -1,0 +1,11 @@
+var n,i,a,b:byte;
+begin
+read(n);
+for i:=1 to 3 do
+begin
+        read(a,b);
+        if n=b then n:=a
+        else if n=a then n:=b;
+end;
+writeln(n);
+end.

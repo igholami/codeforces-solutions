@@ -1,0 +1,28 @@
+var
+        n,ts,m,tt,ms,mt,i,l:longint;
+        t,s:ansistring;
+function qm(a:longint):longint;
+begin
+        if a<0 then a:=-a;
+        qm:=a;
+end;
+begin
+readln(n);
+readln(s);
+readln(t);
+l:=n*2;
+for i:=1 to l do
+begin
+        if (s[i]='1')and(t[i]='0') then inc(ts);
+        if (t[i]='1')and(s[i]='0') then inc(tt);
+        if (t[i]='1')and(s[i]='1') then inc(m);
+end;
+ms:=ts;
+mt:=tt;
+if m mod 2 = 1 then inc(ms);
+if ts>tt then dec(ms,qm(ts-tt)div 2);
+if ts<tt then dec(mt,qm(ts-tt)div 2);
+if ms=mt then writeln('Draw');
+if ms>mt then writeln('First');
+if ms<mt then writeln('Second');
+end.

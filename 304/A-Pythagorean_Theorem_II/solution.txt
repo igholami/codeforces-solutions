@@ -1,0 +1,13 @@
+var
+        ans,n,i,j:longint;
+        c:real;
+begin
+readln(n);
+for i:=1 to n do
+        for j:=i+1 to n do
+        begin
+                c:=sqrt(i*i+j*j);
+                if (c=round(c))and(c<=n) then inc(ans);
+        end;
+writeln(ans);
+end.

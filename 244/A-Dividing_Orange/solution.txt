@@ -1,0 +1,29 @@
+var n,k,i,ii,s:longint;
+a:array[1..30] of longint;
+b:array[1..900]of integer;
+begin
+read(n,k);
+for i:=1 to k do
+begin
+        read(a[i]);
+        b[a[i]]:=1;
+end;
+ii:=1;
+for i:=1 to k do
+begin
+        write(a[i],' ');
+        s:=1;
+        ii:=1;
+        while s<n do
+        begin
+                if b[ii]<>1 then
+                begin
+                        inc(s);
+                        b[ii]:=1;
+                        write(ii,' ');
+                end;
+                inc(ii);
+        end;
+        writeln;
+end;
+end.

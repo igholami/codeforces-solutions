@@ -1,0 +1,21 @@
+var i,s0,t0:longint;
+s,t,m:shortstring;
+begin
+readln(s);
+readln(t);
+t0:=length(t);
+s0:=length(s);
+if t0>s0 then
+begin
+        m:=s;
+        s:=t;
+        t:=m;
+end;
+t0:=length(t);
+s0:=length(s);
+for i:=1 to s0 do
+        if s[i]<>t[i] then m[i]:='1'
+        else m[i]:='0';
+m[0]:=chr(s0);
+write(m);
+end.

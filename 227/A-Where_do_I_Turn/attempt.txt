@@ -1,0 +1,31 @@
+var
+xa,ya,xb,yb,xc,yc:integer;
+begin
+read(xa,ya);
+read(xb,yb);
+read(xc,yc);
+if(xb=xc)then
+writeln('TOWARDS')
+else if((yb=yc)and(xc<xb))then
+writeln('LEFT')
+else if((yb=yc)and(xc>xb))then
+writeln('RIGHT')
+else if((xa<xb)and(xc<xb))then
+writeln('LEFT')
+else if((xa>xb)and(xc>xb))then
+writeln('RIGHT')
+else if((ya<yb)and(yc<yb))then
+writeln('RIGHT')
+else if((ya>yb)and(yc>yb))then
+writeln('LEFT')
+else if((xa=ya)and(xb=yb)and(xc=yc))then
+writeln('TOWARDS')
+else if((xa>xb)and(xb>xc))then
+writeln('TOWARDS')
+else if((xa<xb)and(xb<xc))then
+writeln('TOWARDS')
+else if((ya>yb)and(yb>yc))then
+writeln('TOWARDS')
+else if((ya<yb)and(yb<yc))then
+writeln('TOWARDS');
+end.

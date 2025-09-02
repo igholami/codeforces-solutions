@@ -1,0 +1,67 @@
+uses math;
+var
+        n,i,j,x,y,mina,maxa:longint;
+        ans:real;
+        alfa:array[1..100000]of real;
+function ATan(xx, yy: Real): Real;
+var
+  xxx, yyy, Teta: Real;
+begin
+  xxx := Abs(xx);
+  yyy := Abs(yy);
+  if (xx >= 0) and (yy >= 0) and (xxx > yyy) then
+    Teta := ArcTan(yyy / xxx);
+  if (xx >= 0) and (yy >= 0) and (xxx < yyy) then
+    Teta := Pi / 2 - ArcTan(xxx / yyy);
+  if (xx >= 0) and (yy >= 0) and (xxx = yyy) then
+    Teta := Pi / 4;
+  if (xx < 0) and (yy >= 0) and (xxx > yyy) then
+    Teta := Pi - ArcTan(yyy / xxx);
+  if (xx < 0) and (yy >= 0) and (xxx < yyy) then
+    Teta := Pi / 2 + ArcTan(xxx / yyy);
+  if (xx < 0) and (yy >= 0) and (xxx = yyy) then
+    Teta := Pi - Pi / 4;
+  if (xx < 0) and (yy < 0) and (xxx > yyy) then
+    Teta := Pi + ArcTan(yyy / xxx);
+  if (xx < 0) and (yy < 0) and (xxx < yyy) then
+    Teta := 3 * Pi / 2 - ArcTan(xxx / yyy);
+  if (xx < 0) and (yy < 0) and (xxx = yyy) then
+    Teta := Pi + Pi / 4;
+  if (xx >= 0) and (yy < 0) and (xxx > yyy) then
+    Teta := 2 * Pi - ArcTan(yyy / xxx);
+  if (xx >= 0) and (yy < 0) and (xxx < yyy) then
+    Teta := 3 * Pi / 2 + ArcTan(xxx / yyy);
+  if (xx >= 0) and (yy < 0) and (xxx = yyy) then
+    Teta := 2 * Pi - Pi / 4;
+  ATan := Teta;
+end;
+function Dir(x1, y1, x2, y2: Real): Real;
+begin
+  Dir := radtodeg(ATan(x2 - x1, y2 - y1));
+end;
+begin
+ans:=1000000;
+readln(n);
+for i:=1 to n do
+begin
+        readln(x,y);
+        alfa[i]:=dir(0,0,x,y);
+end;
+for i:=1 to 4 do
+begin
+        for j:=1 to n do
+        begin
+                alfa[j]:=(alfa[j]+90);
+                if alfa[j]>=360 then alfa[j]:=alfa[j]-360;
+        end;
+        mina:=1;
+        maxa:=1;
+        for j:=2 to n do
+        begin
+                if alfa[j]<alfa[mina] then mina:=j;
+                if alfa[j]>alfa[maxa] then maxa:=j;
+        end;
+        ans:=min(ans,alfa[maxa]-alfa[mina]);
+end;
+writeln(ans:0:10);
+end.

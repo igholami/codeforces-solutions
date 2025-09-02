@@ -1,0 +1,18 @@
+var n,i,ii,h,m,maxm,maxh:longint;
+t:array[0..23,0..59]of longint;
+begin
+read(n);
+for i:=1 to n do
+begin
+        read(h,m);
+        inc(t[h,m]);
+end;
+for i:=0 to 23 do
+        for ii:=0 to 59 do
+                if t[maxh,maxm]<t[i,ii] then
+                        begin
+                        maxh:=i;
+                        maxm:=ii;
+                        end;
+writeln(t[maxh,maxm]);
+end.

@@ -1,0 +1,35 @@
+const base=1000000009;
+var
+        ans:int64;
+        a,t,i,j,n,m,k:longint;
+begin
+readln(n,m,k);
+t:=n div k;
+m:=n-m;
+if t<m then
+begin
+        m:=m-t;
+        t:=0;
+end
+else
+begin
+        t:=t-m;
+        m:=0;
+end;
+if t>0 then
+begin
+        a:=2;
+        for i:=2 to t do
+        begin
+                a:=(a*2+2)mod base;
+        end;
+        a:=(a*k)mod base;
+//        inc(a,sqr((t-1)*2)mod base);
+end;
+inc(a,(n div k-t)*(k-1));
+inc(a,n mod k);
+a:=a mod base;
+dec(a,m);
+a:=a mod base;
+writeln(a);
+end.

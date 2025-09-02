@@ -1,0 +1,11 @@
+var n,k,i,t,r:integer;
+a:array[0..100001]of integer;
+begin
+read(n,k);
+for i:=1 to n do
+        read(a[i]);
+i:=n;
+while (i>1)and(a[i-1]=a[i]) do
+        i:=i-1;
+if k<i then writeln(-1)else writeln(i-1);
+end.

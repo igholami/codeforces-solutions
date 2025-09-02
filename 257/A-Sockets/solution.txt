@@ -1,0 +1,27 @@
+var n,m,k,i,ii,ans,o,s:longint;
+a:array[1..50]of longint;
+begin
+readln(n,m,k);
+for i:=1 to n do
+begin
+        read(a[i]);
+        dec(a[i]);
+end;
+for i:=1 to n do
+        for ii:=i+1 to n do
+                if a[i]>a[ii] then
+                begin
+                        s:=a[i];
+                        a[i]:=a[ii];
+                        a[ii]:=s;
+                end;
+o:=n;
+while (m>k)and(o>0) do
+begin
+        inc(k,a[o]);
+        dec(o);
+        inc(ans);
+end;
+if m>k then write(-1)
+else write(ans);
+end.

@@ -1,0 +1,49 @@
+var n,i,ii,p:longint;
+a,f:array[1..600000]of longint;
+b,c:array[1..5000]of longint;
+ procedure qsort1(l,r:longint);
+var i,w,q,j:longint;
+begin
+i:=l; j:=r;
+q:=a[(random(r-l+1)+l)];
+repeat
+while a[i]<q do inc(i);
+while a[j]>q do dec(j);
+if i<=j then begin
+ w:=a[i]; a[i]:=a[j]; a[j]:=w;
+ w:=f[i]; f[i]:=f[j]; f[j]:=w;
+ inc(i); dec(j);
+end;
+until i>j;
+if l<j then qsort1(l,j);
+if i<r then qsort1(i,r);
+end;
+ begin
+assign(input,'input.txt');        reset(input);
+assign(output,'output.txt');        rewrite(output);
+read(n);
+for i:=1 to n*2 do
+begin
+        f[i]:=i;
+        read(a[i]);
+        inc(b[a[i]]);
+end;
+for i:=1 to 5000 do
+        if b[i] mod 2 <>0 then
+        begin
+                p:=1;
+                break;
+        end;
+if p=0 then
+begin
+        qsort1(1,n*2);
+        i:=1;
+        while i<=n*2-1 do
+        begin
+                writeln(f[i],' ',f[i+1]);
+                i:=i+2;
+        end;
+end
+else
+write(-1);
+end.

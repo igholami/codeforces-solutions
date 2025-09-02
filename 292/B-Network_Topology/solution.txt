@@ -1,0 +1,31 @@
+var
+        a:array[1..100000]of longint;
+        t1,tn1,t2,n,m,i,x,y:longint;
+begin
+read(n,m);
+for i:=1 to m do
+begin
+        read(x,y);
+        inc(a[x]);
+        inc(a[y]);
+end;
+for i:=1 to n do
+begin
+        if a[i]=1 then
+                inc(t1);
+        if a[i]=2 then
+                inc(t2);
+        if a[i]=n-1 then
+                inc(tn1);
+end;
+if (t1=n-1)and(tn1=1)and(m=n-1) then
+        writeln('star topology')
+else
+if (t1=2)and(t2=n-2)and(m=n-1) then
+        writeln('bus topology')
+else
+if (t2=n)and(m=n) then
+        writeln('ring topology')
+else
+        writeln('unknown topology');
+end.

@@ -1,0 +1,9 @@
+var n,i:integer;
+begin
+read(n);
+if n mod 2 =0 then
+for i:=0 to n div 2-1 do
+        write(i*2+2,' ',i*2+1,' ')
+else
+write(-1);
+end.

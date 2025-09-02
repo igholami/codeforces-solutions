@@ -1,0 +1,6 @@
+var w:integer;
+begin
+read(w);
+if (w mod 2 = 0)and(w>2) then write('YES')
+else write('NO');
+end.

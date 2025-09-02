@@ -1,0 +1,30 @@
+var n,i,l:longint;
+s:shortstring;
+p,d,r,c:boolean;
+begin
+readln(s);
+n:=length(s);
+i:=1;
+while i<=n do
+begin
+        write(s[i]);
+        if (p=false)and(s[i]='p')and(s[i-1]='t') then
+        begin
+                write('://');
+                p:=true;
+        end
+        else
+        if p and(d=false)and(s[i+1]='r')and(s[i+2]='u') then
+        begin
+                write('.');
+                d:=true;
+        end
+        else
+        if p and d and (c=false)and(s[i]='u')and(s[i-1]='r')and(i+1<=n) then
+        begin
+                write('/');
+                c:=true;
+        end;
+        inc(i);
+end;
+end.

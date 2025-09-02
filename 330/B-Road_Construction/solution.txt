@@ -1,0 +1,70 @@
+var
+        t,a,r:Array[1..1000,1..1000]of boolean;
+        v:Array[1..1000]of boolean;
+        e,p:Array[1..1000]of longint;
+        x,y,s,i,j,k,n,m,ans:longint;
+ procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=e[(random(r-l+1)+l)];
+        repeat
+                while e[i]<q do inc(i);
+                while e[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=e[i]; e[i]:=e[j]; e[j]:=w;
+                        w:=p[i]; p[i]:=p[j]; p[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+  procedure dfs(b,o:longint);
+var i:longint;
+begin
+        if o>3 then exit;
+        v[b]:=true;
+        for i:=1 to n do
+                if r[b,i] then
+                        dfs(i,o+1);
+end;
+ begin
+readln(n,m);
+for i:=1 to m do
+begin
+        read(x,y);
+        a[x,y]:=true;
+        a[y,x]:=true;
+end;
+for i:=1 to n do
+        p[i]:=i;
+for i:=1 to n do
+        for j:=1 to n do
+                if a[i,j] then inc(e[i]);
+qsort(1,n);
+for x:=1 to n do
+begin
+        i:=p[x];
+        for j:=1 to n do
+                v[j]:=false;
+        dfs(i,1);
+{        for j:=1 to n do
+                write(v[j],' ');
+        writeln;}
+        for j:=1 to n do
+                if v[j]=false then
+                begin
+                        r[i,j]:=true;
+                        r[j,i]:=true;
+                        inc(ans);
+                        t[i,j]:=true;
+                end;
+end;
+writeln(ans);
+for i:=1 to n do
+        for j:=1 to n do
+                if t[i,j] then
+                        writeln(i, ' ',j);
+end.

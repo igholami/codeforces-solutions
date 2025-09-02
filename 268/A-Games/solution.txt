@@ -1,0 +1,13 @@
+var n,i,ii,a,b,ans:longint;
+c,d:array[1..100]of longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a,b);
+        inc(c[a]); inc(d[b]);
+end;
+for i:=1 to 100 do
+        inc(ans,c[i]*d[i]);
+writeln(ans);
+end.

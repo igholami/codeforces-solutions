@@ -1,0 +1,86 @@
+var n,t,i,ii,m,o,r:integer;
+p:char;
+a,b:array[1..100]of integer;
+c:array[0..6]of integer;
+d:array[1..1000]of boolean;
+ begin
+read(n);
+for i:=1 to n do
+begin
+        read(a[i],b[i]);
+        inc(c[a[i]]);
+        inc(c[b[i]]);
+end;
+for i:=0 to 6 do
+        if c[i] mod 2 = 1 then inc(r);
+if r mod 2 = 0 then
+begin
+t:=n-1;
+for i:=0 to 6 do
+        if (c[i] mod 2=1)and(c[i]>c[m]) then
+        begin
+                m:=i;
+                o:=1;
+        end;
+if o=0 then
+        for i:=0 to 6 do
+                if (c[i]>c[m]) then m:=i;
+p:='+';
+for i:=1 to n do
+begin
+        if (a[i]=m)and(b[i]=m) then
+        begin
+                m:=a[i];
+                break;
+        end;
+        if (a[i]=m)and(c[b[i]]>1) then
+        begin
+                m:=b[i];
+                break;
+        end;
+        if (b[i]=m)and(c[a[i]]>1) then
+        begin
+                m:=a[i];
+                p:='-';
+                break;
+        end;
+end;
+writeln(i,' ',p);
+dec(c[a[i]]);
+dec(c[b[i]]);
+d[i]:=true;
+while t>0 do
+begin
+  p:='+';
+  for i:=1 to n do
+  begin
+        if d[i]=false then
+        begin
+                if (a[i]=m)and(b[i]=m) then
+                begin
+                        m:=a[i];
+                        break;
+                end;
+                if (a[i]=m)and((c[b[i]]>1)or(t=1)) then
+                begin
+                        m:=b[i];
+                        break;
+                end;
+                if (b[i]=m)and((c[a[i]]>1)or(t=1)) then
+                begin
+                        m:=a[i];
+                        p:='-';
+                        break;
+                end;
+        end;
+  end;
+  d[i]:=true;
+  writeln(i,' ',p);
+  dec(c[a[i]]);
+  dec(c[b[i]]);
+  dec(t);
+end;
+end
+else
+write('No solution');
+end.

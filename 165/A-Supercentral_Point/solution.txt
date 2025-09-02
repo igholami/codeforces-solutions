@@ -1,0 +1,24 @@
+var n,m,i,ii:integer;
+r,l,u,d:boolean;
+y,x:array[1..200]of integer;
+begin
+readln(n);
+for i:=1 to n do
+        readln(x[i],y[i]);
+for i:=1 to n do
+begin
+        r:=false;
+        l:=false;
+        u:=false;
+        d:=false;
+        for ii:=1 to n do
+        begin
+                if (x[i]<x[ii])and(y[i]=y[ii]) then r:=true;
+                if (x[i]>x[ii])and(y[i]=y[ii]) then l:=true;
+                if (x[i]=x[ii])and(y[i]>y[ii]) then d:=true;
+                if (x[i]=x[ii])and(y[i]<y[ii]) then u:=true;
+        end;
+        if r and l and d and u then m:=m+1;
+end;
+write(m);
+end.

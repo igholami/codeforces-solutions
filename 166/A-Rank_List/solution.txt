@@ -1,0 +1,19 @@
+var n,k,i,ii,s,max:longint;
+t,p:array[1..50]of longint;
+begin
+read(n,k);
+for i:=1 to n do
+        read(p[i],t[i]);
+for i:=1 to n do
+begin
+        max:=i;
+        for ii:=i+1 to n do
+                if (p[ii]>p[max])or((p[ii]=p[max])and(t[ii]<t[max])) then max:=ii;
+        s:=p[i]; p[i]:=p[max]; p[max]:=s;
+        s:=t[i]; t[i]:=t[max]; t[max]:=s;
+end;
+s:=0;
+for i:=1 to n do
+        if (p[i]=p[k])and(t[i]=t[k]) then inc(s);
+write(s);
+end.

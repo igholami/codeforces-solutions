@@ -1,0 +1,131 @@
+var n,i,ii,t0,tk0,tb0,ans:longint;
+a0,b0,ak0,bk0,ab0,bb0:longint;
+ink0,inb0,inkb,in0b,inbk,in0k:longint;
+a:array[1..100000]of longint;
+begin
+assign(input,'input.txt'); reset(input);
+assign(output,'output.txt'); rewrite(output);
+readln(n);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+begin
+        if a[i]<0 then inc(tk0);
+        if a[i]>0 then inc(tb0);
+        if a[i]=0 then inc(t0);
+end;
+if tk0>0 then
+begin
+        ak0:=1;
+        bk0:=ak0+tk0-1;
+end;
+if t0>0 then
+begin
+        a0:=tk0+1;
+        b0:=a0+t0-1;
+end;
+if tb0>0 then
+begin
+        ab0:=tk0+t0+1;
+        bb0:=ab0+tb0-1;
+end;
+if tk0>0 then
+for i:=ak0 to bk0 do
+begin
+        if a[i]=0 then inc(ink0);
+        if a[i]>0 then inc(inkb);
+end;
+if t0>0 then
+for i:=a0 to b0 do
+begin
+        if a[i]>0 then inc(in0b);
+        if a[i]<0 then inc(in0k);
+end;
+if tb0>0 then
+for i:=ab0 to bb0 do
+begin
+        if a[i]=0 then inc(inb0);
+        if a[i]<0 then inc(inbk);
+end;
+while (ink0>0)or(inkb>0)or(inb0>0)or(inbk>0)or(in0k>0)or(in0b>0) do
+ begin
+if ink0>0 then
+begin
+        dec(ink0);
+        inc(ans);
+        if  in0k>0 then
+                dec(in0k)
+        else
+        begin
+                dec(in0b);
+                inc(inkb);
+        end;
+end;
+if (ink0=0)and(inkb=0)and(inb0=0)and(inbk=0)and(in0k=0)and(in0b=0) then break;
+if inkb>0 then
+begin
+        dec(inkb);
+        inc(ans);
+        if  inbk>0 then
+                dec(inbk)
+        else
+        begin
+                dec(inb0);
+                inc(ink0);
+        end;
+end;
+if (ink0=0)and(inkb=0)and(inb0=0)and(inbk=0)and(in0k=0)and(in0b=0) then break;
+if inb0>0 then
+begin
+        dec(inb0);
+        inc(ans);
+        if  in0b>0 then
+                dec(in0b)
+        else
+        begin
+                dec(in0k);
+                inc(inbk);
+        end;
+end;
+if (ink0=0)and(inkb=0)and(inb0=0)and(inbk=0)and(in0k=0)and(in0b=0) then break;
+if inbk>0 then
+begin
+        dec(inbk);
+        inc(ans);
+        if  inkb>0 then
+                dec(inkb)
+        else
+        begin
+                dec(ink0);
+                inc(inb0);
+        end;
+end;
+if (ink0=0)and(inkb=0)and(inb0=0)and(inbk=0)and(in0k=0)and(in0b=0) then break;
+if in0k>0 then
+begin
+        dec(in0k);
+        inc(ans);
+        if  ink0>0 then
+                dec(ink0)
+        else
+        begin
+                dec(inkb);
+                inc(in0b);
+        end;
+end;
+if (ink0=0)and(inkb=0)and(inb0=0)and(inbk=0)and(in0k=0)and(in0b=0) then break;
+if in0b>0 then
+begin
+        dec(in0b);
+        inc(ans);
+        if  inb0>0 then
+                dec(inb0)
+        else
+        begin
+                dec(inbk);
+                inc(in0k);
+        end;
+end;
+ end;
+writeln(ans);
+end.

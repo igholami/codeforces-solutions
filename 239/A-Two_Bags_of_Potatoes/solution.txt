@@ -1,0 +1,27 @@
+var m,n,y,k,x,i,bx,by,s:longint;
+begin
+read(y,k,n);
+by:=y mod k;
+bx:=(k-by) mod k;
+if bx<>0 then
+begin
+m:=0;
+x:=m*k+bx;
+end;
+if bx=0 then
+begin
+m:=1;
+x:=m*k+bx;
+end;
+while x+y<=n do
+begin
+        if (x+y) mod k = 0 then
+        begin
+                write(x,' ');
+                inc(s);
+        end;
+        inc(m);
+        x:=m*k+bx;
+end;
+if s=0 then writeln(-1);
+end.

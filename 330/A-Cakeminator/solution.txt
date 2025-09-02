@@ -1,0 +1,39 @@
+uses math;
+var
+        a:array[1..10]of shortstring;
+        ans,i,j,n,m:longint;
+        t:boolean;
+begin
+readln(n,m);
+for i:=1 to n do
+        readln(a[i]);
+for i:=1 to n do
+begin
+        t:=false;
+        for j:=1 to m do
+                if a[i,j]='S' then t:=true;
+        if t=false then
+                for j:=1 to m do
+                        if a[i,j]='.' then
+                        begin
+                                inc(ans);
+                                a[i,j]:='C';
+                        end;
+end;
+for j:=1 to m do
+begin
+        t:=false;
+        for i:=1 to n do
+                if a[i,j]='S' then t:=true;
+        if t=false then
+        begin
+                for i:=1 to n do
+                        if a[i,j]='.' then
+                        begin
+                                inc(ans);
+                                a[i,j]:='C';
+                        end;
+        end;
+end;
+writeln(ans);
+end.

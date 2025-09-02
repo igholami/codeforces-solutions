@@ -1,0 +1,9 @@
+var a,b,c:integer;
+begin
+readln(a,b);
+if a<b then a:=b;
+c:=7-a;
+if (c=1)or(c=2)or(c=3)or(c=6) then write('1/',6 div c);
+if (c=4) then write('2/3');
+if (c=5) then write('5/6');
+end.

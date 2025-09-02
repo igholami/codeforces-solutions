@@ -1,0 +1,22 @@
+var n,a,r1,r2,b,i:longint;
+s:array[1..100]of longint;
+begin
+readln(n);
+for i:=1 to n do
+        read(s[i]);
+read(a,b);
+if a>b then
+begin
+        i:=a;
+        a:=b;
+        b:=i;
+end;
+for i:=a to b-1 do
+        inc(r1,s[i]);
+for i:=b to n do
+        inc(r2,s[i]);
+for i:=1 to a-1 do
+        inc(r2,s[i]);
+if r1<r2 then writeln(r1)
+else writeln(r2);
+end.

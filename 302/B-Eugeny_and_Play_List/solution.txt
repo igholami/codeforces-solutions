@@ -1,0 +1,33 @@
+var
+        n,m,i,c,q,s,j,f,l,v,x:longint;
+        t1,t2:array[0..100000]of longint;
+begin
+readln(n,m);
+for i:=1 to n do
+begin
+        read(c,x);
+        t1[i]:=t2[i-1]+1;
+        t2[i]:=t1[i]+c*x-1;
+end;
+for i:=1 to m do
+begin
+        read(v);
+        f:=1;
+        l:=n;
+        s:=0;
+        while f<=l do
+        begin
+                q:=(f+l) div 2;
+                if (v>=t1[q])and(v<=t2[q]) then
+                begin
+                        s:=q;
+                        break;
+                end;
+                if v<t1[q] then
+                        l:=q-1;
+                if v>t2[q] then
+                        f:=q+1;
+        end;
+        writeln(s);
+end;
+end.

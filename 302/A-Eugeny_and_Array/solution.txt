@@ -1,0 +1,20 @@
+var
+        i,tk,m,tb,n,x,y,s:longint;
+begin
+readln(n,m);
+for i:=1 to n do
+begin
+        read(s);
+        if s<0 then inc(tk);
+        if s>0 then inc(tb);
+end;
+for i:=1 to m do
+begin
+        read(x,y);
+        s:=y-x+1;
+        if (s mod 2 <>0)or(s div 2>tk)or(s div 2>tb) then
+                writeln(0)
+        else
+                writeln(1);
+end;
+end.

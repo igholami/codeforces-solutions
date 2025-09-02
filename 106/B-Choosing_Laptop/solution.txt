@@ -1,0 +1,20 @@
+var i,n,m,t,min,ii:longint;
+s:array[1..100,1..4]of longint;
+begin
+read(n);
+for i:=1 to n do
+        for ii:=1 to 4 do
+                read(s[i,ii]);
+for i:=1 to n do
+        for ii:=1 to n do
+                if (s[i,1]>s[ii,1])and(s[i,2]>s[ii,2])and(s[i,3]>s[ii,3]) then s[ii,4]:=0;
+for i:=1 to n do
+        if s[i,4]<>0 then
+        begin
+                min:=i;
+                break;
+        end;
+for i:=1 to n do
+        if (s[i,4]<>0)and(s[i,4]<s[min,4]) then min:=i;
+write(min);
+end.

@@ -1,0 +1,25 @@
+var
+r,i,ii,n,t:longint;
+a:array[1..100000]of int64;
+ans:array[1..100000]of boolean;
+ begin
+read(n);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+begin
+        if (sqrt(a[i])=round(sqrt(a[i])))and(a[i]<>1) then
+        begin
+                t:=0;
+                r:=round(sqrt(a[i]));
+                for ii:=2 to round(sqrt(r)) do
+                        if r mod ii = 0 then inc(t);
+                if t=0 then ans[i]:=true;
+        end;
+end;
+for i:=1 to n do
+        if ans[i]=true then
+                writeln('YES')
+        else
+                writeln('NO');
+end.

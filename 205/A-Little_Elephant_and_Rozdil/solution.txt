@@ -1,0 +1,18 @@
+var n,i,t,min:longint;
+a:array[1..100000]of longint;
+begin
+readln(n);
+for i:=1 to n do
+        read(a[i]);
+min:=1;
+if n>1 then
+begin
+for i:=2 to n do
+        if a[i]<a[min] then min:=i;
+for i:=1 to n do
+        if a[i]=a[min] then t:=t+1;
+end
+else t:=1;
+if t=1 then write(min)
+else write('Still Rozdil');
+end.

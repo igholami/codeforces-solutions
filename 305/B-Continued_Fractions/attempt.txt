@@ -1,0 +1,20 @@
+var
+        w,r:extended;
+        a:Array[1..90]of int64;
+        p,q:int64;
+        n,i:longint;
+begin
+read(p,q);
+read(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+end;
+for i:=n downto 2 do
+begin
+        r:=1/(r+a[i]);
+end;
+r:=r+a[1];
+w:=p/q;
+if round(r-w)=0 then write('YES') else write('NO');
+end.

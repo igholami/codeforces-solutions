@@ -1,0 +1,54 @@
+var
+    f,n,m,i:longint;
+    h,h1:int64;
+    a,b,c:array [0..100000] of longint;
+procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+i:=l; j:=r;
+q:=a[(random(r-l+1)+l)];
+repeat
+while a[i]<q do inc(i);
+while a[j]>q do dec(j);
+if i<=j then begin
+ w:=a[i]; a[i]:=a[j]; a[j]:=w;
+ w:=c[i]; c[i]:=c[j]; c[j]:=w;
+ inc(i); dec(j);
+end;
+until i>j;
+if l<j then qsort(l,j);
+if i<r then qsort(i,r);
+end;
+ function bainery(d:longint):longint;
+var be,en,m:longint;
+begin
+    a[n+1]:=1000000;
+    be:=1;
+    en:=n+1;
+    m:=((en-be+1)  div 2)+be;
+    while ((a[m-1]>=d) or (a[m]<d)) and (en>be) do
+    begin
+        if d>a[m] then be:=m+1
+        else en:=m-1;
+        m:=((en-be+1)  div 2)+be;
+    end;
+    bainery:=m;
+end;
+begin
+readln(n);
+for i:=1 to n do
+    read(a[i]);
+readln(m);
+for i:=1 to m do
+    read(b[i]);
+for i:=1 to n do
+    c[i]:=i;
+qsort(1,n);
+for i:=1 to m do
+begin
+    h:=h+(c[bainery(b[i])]);
+    f:=(c[bainery(b[i])]);
+    h1:=h1+(n-f+1);
+end;
+write(h,' ',h1);
+end.

@@ -1,0 +1,15 @@
+var x,y,a,b,i,ii,ans:longint;
+begin
+readln(x,y,a,b);
+for i:=b+1 to x do
+        if (i>=a) then
+                for ii:=b to i-1 do
+                        if ii<=y then
+                                inc(ans);
+writeln(Ans);
+for i:=b+1 to x do
+        if (i>=a) then
+                for ii:=b to i-1 do
+                        if ii<=y then
+                                writeln(i,' ',ii);
+end.

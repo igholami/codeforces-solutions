@@ -1,0 +1,15 @@
+var i,t,n,j,a,o:longint;
+ans:real;
+begin
+readln(t);
+for j:=1 to t do
+begin
+        o:=0;
+        readln(a);
+        if a=180 then ans:=0.5
+        else
+        ans:=360/(180-a);
+        if ans=trunc(ans) then writeln('YES')
+        else writeln('NO');
+end;
+end.

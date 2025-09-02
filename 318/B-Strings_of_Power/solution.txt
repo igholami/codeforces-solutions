@@ -1,0 +1,24 @@
+var
+        s:ansistring;
+        l,i,j,r:longint;
+        ans:int64;
+begin
+readln(s);
+l:=length(s);
+for i:=1 to l-4 do
+begin
+        if (s[i]='h')
+        and(s[i+1]='e')
+        and(s[i+2]='a')
+        and(s[i+3]='v')
+        and(s[i+4]='y') then
+                inc(r);
+        if (s[i]='m')
+        and(s[i+1]='e')
+        and(s[i+2]='t')
+        and(s[i+3]='a')
+        and(s[i+4]='l') then
+                inc(ans,r);
+end;
+writeln(ans);
+end.

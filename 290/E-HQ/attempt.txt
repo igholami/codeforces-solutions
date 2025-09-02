@@ -1,0 +1,12 @@
+var
+        s:ansistring;
+        a,b,i:longint;
+begin
+readln(s);
+for i:=1 to length(s) do
+begin
+        if s[i]='H' then inc(a);
+        if s[i]='Q' then inc(b);
+end;
+if (a mod 2 =0) then writeln('Yes') else writeln('No');
+end.

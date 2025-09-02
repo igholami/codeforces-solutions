@@ -1,0 +1,24 @@
+var n,a,b,c,i,ii:longint;
+ procedure swap(var a,b:longint);
+var z:longint;
+begin
+        z:=a;
+        a:=b;
+        b:=z;
+end;
+ begin
+read(n);
+for i:=1 to n do
+begin
+        read(a,b);
+        ii:=0;
+        if a<b then swap(a,b);
+        while a-b<>a do
+        begin
+                ii:=ii+a div b;
+                a:=a mod b;
+                if a<b then swap(a,b);
+        end;
+        writeln(ii);
+end;
+end.

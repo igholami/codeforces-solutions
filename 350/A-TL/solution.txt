@@ -1,0 +1,22 @@
+uses math;
+var
+        n,i,m,ans,r,t,f:longint;
+        a,b:Array[1..100]of longint;
+begin
+readln(n,m);
+t:=100000;
+f:=100000;
+for i:=1 to n do
+begin
+        read(a[i]);
+        r:=max(r,a[i]);
+        t:=min(t,a[i]);
+end;
+for i:=1 to m do
+begin
+        read(b[i]);
+        f:=min(f,b[i]);
+end;
+ans:=max(t*2,r);
+if ans>=f then write(-1) else write(ans);
+end.

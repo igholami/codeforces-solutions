@@ -1,0 +1,7 @@
+x, y = map(int, input().split())
+a, b = map(int, input().split())
+p, q = map(int, input().split())
+print(3)
+print(x + p - a, y + q - b)
+print(x + a - p, y + b - q)
+print(a + p - x, b + q - y)

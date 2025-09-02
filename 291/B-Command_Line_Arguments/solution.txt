@@ -1,0 +1,48 @@
+var
+        s:Ansistring;
+        l,i:longint;
+        f,flag,t:boolean;
+Function ISt(ch:char):boolean;
+begin
+        ist:=false;
+        if (ord(ch)<91)and(ord(ch)>64) then ist:=true;
+        if (ord(ch)<123)and(ord(ch)>96) then ist:=true;
+        if (ord(ch)<58)and(ord(ch)>47) then ist:=true;
+        if (ch='!')or(ch='?')or(ch='.')or(ch=',') then ist:=true;
+end;
+begin
+readln(s);
+l:=length(s);
+for i:=1 to l do
+begin
+        t:=false;
+        if (flag=false) then
+        begin
+                if (f=false)and(ist(s[i])) then
+                begin
+                        write('<');
+                        f:=true;
+                end
+                else
+                if (f=true)and(ist(s[i])=false) then
+                begin
+                        writeln('>');
+                        f:=false;
+                end;
+                if f then write(s[i]);
+        end;
+        if (flag=true)and(s[i]='"') then
+        begin
+                writeln('>');
+                flag:=false;
+                t:=true;
+        end;
+        if flag then write(s[i]);
+        if (t=false)and(flag=false)and(s[i]='"') then
+        begin
+                write('<');
+                flag:=true;
+        end
+end;
+if f or flag then writeln('>');
+end.

@@ -1,0 +1,48 @@
+var
+        n,m,l,i,j,r:longint;
+        s:ansistring;
+        b,c:char;
+        t,o,a:array['a'..'z']of longint;
+        w:shortstring;
+begin
+readln(s);
+readln(n);
+l:=length(S);
+for i:=1 to l do
+begin
+        inc(a[s[i]]);
+        inc(o[s[i]]);
+end;
+r:=0;
+for b:='a' to 'z' do
+        if a[b]>0 then
+        begin
+                inc(r);
+                inc(t[b]);
+        end;
+if r>n then
+begin
+        write(-1);
+        exit;
+end;
+for i:=r+1 to n do
+begin
+        c:='a';
+        for b:='b' to 'z' do
+                if o[b]>o[c] then
+                        c:=b;
+        inc(t[c]);
+        if a[c] mod t[c] =0 then
+                o[c]:=a[c] div t[c];
+        if a[c] mod t[c] <>0 then
+                o[c]:=a[c] div t[c]+1;
+        inc(r);
+end;
+c:='a';
+for b:='b' to 'z' do
+        if o[b]>o[c] then c:=b;
+writeln(o[c]);
+for b:='a' to 'z' do
+        for i:=1 to t[b] do
+                write(b);
+end.

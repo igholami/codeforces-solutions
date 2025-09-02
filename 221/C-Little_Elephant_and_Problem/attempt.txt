@@ -1,0 +1,23 @@
+var n,i,ii,m,h,s:longint;
+a:array[1..100000]of longint;
+begin
+read(n);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+begin
+        m:=i;
+        for ii:=i+1 to n do
+                if a[m]>a[ii] then m:=ii;
+        if m<>i then
+        begin
+                s:=a[m];
+                a[m]:=a[i];
+                a[i]:=s;
+                h:=h+1;
+                if h>1 then break;
+        end;
+end;
+ if h<=1 then write('YES')
+else write('NO');
+end.

@@ -1,0 +1,31 @@
+var n,i,s,ii,t:longint;
+a:array[1..1000000]of longint;
+begin
+readln(n);
+for i:=1 to n do
+        if n mod i=0 then
+        begin
+        inc(s);
+        a[s]:=i;
+        end;
+for i:=1 to s do
+begin
+        t:=0;
+        for ii:=i-1 downto 1 do
+                if (a[ii]<>0)and(a[i] mod a[ii]<>0) then
+                begin
+                t:=1;
+                break;
+                end;
+        if t<>1 then
+        for ii:=i+1 to s do
+                if (a[ii]<>0)and(a[ii] mod a[i]<>0) then
+                begin
+                t:=1;
+                break;
+                end;
+        if t=1 then a[i]:=0;
+end;
+for i:=s downto 1 do
+        if a[i]<>0 then write(a[i],' ');
+end.

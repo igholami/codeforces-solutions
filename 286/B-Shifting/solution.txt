@@ -1,0 +1,20 @@
+var
+i,n,l,k,r:longint;
+a:array[1..2000000]of longint;
+begin
+readln(n);
+for i:=1 to n do
+        a[i]:=i;
+l:=0;
+for k:=2 to n do
+begin
+        r:=n div k;
+        if n mod k<>0 then
+                a[l+n+1]:=a[l+r*k+1];
+        for i:=r downto 1 do
+                a[l+k*i+1]:=a[l+k*(i-1)+1];
+        inc(l);
+end;
+for i:=l+1 to l+n do
+        write(a[i],' ');
+end.

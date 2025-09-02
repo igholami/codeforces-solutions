@@ -1,0 +1,31 @@
+var
+        s:shortstring;
+        i,l,n:longint;
+        a,b:boolean;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        a:=false;
+        b:=false;
+        readln(s);
+        l:=length(s);
+        if (s[1]='m')
+        and(s[2]='i')
+        and(s[3]='a')
+        and(s[4]='o')
+        and(s[5]='.')
+        then a:=true;
+        if (s[l-4]='l')
+        and(s[l-3]='a')
+        and(s[l-2]='l')
+        and(s[l-1]='a')
+        and(s[l]='.')
+        then b:=true;
+        if (b=true)and(a=false) then writeln('Freda',chr(39),'s')
+        else
+        if (a=true)and(b=false) then writeln('Rainbow',chr(39),'s')
+        else
+        writeln('OMG>.< I don',chr(39),'t know!');
+end;
+end.

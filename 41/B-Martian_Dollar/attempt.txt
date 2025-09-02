@@ -1,0 +1,25 @@
+var n,b,i,ii,t,max,td,bp,mi,mii:integer;
+a:array[1..2000]of integer;
+begin
+read(n,b);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n-1 do
+        for ii:=i+1 to n do
+                if (a[i]<a[ii])and(a[ii]-a[i] > max) then
+                begin
+                        max:=a[ii]-a[i];
+                        mi:=a[i];
+                        mii:=a[ii];
+                        t:=1;
+                end;
+if t=1 then
+begin
+        td:=b div mi;
+        bp:=b mod mi;
+        bp:=bp+(td*mii);
+        write(bp);
+end
+else
+        write(b);
+end.

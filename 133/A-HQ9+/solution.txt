@@ -1,0 +1,10 @@
+var
+s:shortstring;
+t,i:integer;
+begin
+readln(s);
+for i:=1 to ord(s[0])do
+        if (s[i]='H')or(s[i]='Q')or(s[i]='9'){or(s[i]='+')} then t:=1;
+if t=1 then write('YES')
+else write('NO');
+end.

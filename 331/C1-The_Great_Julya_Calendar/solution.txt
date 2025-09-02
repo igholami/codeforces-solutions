@@ -1,0 +1,23 @@
+uses math;
+var
+        s:ansistring;
+        n,ans:int64;
+        l,i,j,max:longint;
+function num(a:char):longint;
+begin
+        exit(ord(a)-48);
+end;
+begin
+readln(n);
+while n>0 do
+begin
+        str(n,s);
+        l:=length(s);
+        max:=1;
+        for i:=2 to l do
+                if num(s[i])>num(s[max]) then max:=i;
+        dec(n,num(s[max]));
+        inc(ans);
+end;
+writeln(ans);
+end.

@@ -1,0 +1,49 @@
+var o,n,ans:int64;
+i,ii:longint;
+a,b:Array[1..10000001] of int64;
+ function f(x:longint):longint;
+begin
+        if x=0 then f:=0
+        else
+        if x mod 2 =1 then
+                f:=f(x div 2)+1
+        else
+        if x mod 2 =0 then
+                f:=f(x div 2);
+end;
+procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=b[(random(r-l+1)+l)];
+        repeat
+                while b[i]<q do inc(i);
+                while b[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=b[i]; b[i]:=b[j]; b[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+ begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        b[i]:=f(a[i])
+end;
+qsort(1,n);
+for i:=1 to n do
+begin
+        inc(o);
+        if b[i]<>b[i+1] then
+        begin
+                inc(ans,(o*(o-1))div 2);
+                o:=0;
+        end;
+end;
+writeln(ans);
+end.

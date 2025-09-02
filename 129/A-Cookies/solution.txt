@@ -1,0 +1,14 @@
+var n,j,i,ans:integer;
+a:array[1..100]of integer;
+begin
+read(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        j:=j+a[i];
+end;
+for i:=1 to n do
+        if (j-a[i]) mod 2 = 0 then
+                ans:=ans+1;
+write(ans);
+end.

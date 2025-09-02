@@ -1,0 +1,20 @@
+var
+        i,fl,ll,fr,lr,n:longint;
+        s:ansistring;
+begin
+readln(n);
+readln(s);
+for i:=1 to n do
+begin
+        if s[i]='L' then ll:=i;
+        if (s[i]='L')and(fl=0) then fl:=i;
+        if s[i]='R' then lr:=i;
+        if (s[i]='R')and(fr=0) then fr:=i;
+end;
+if (fr<>0)and(fl<>0) then
+        writeln(fr,' ',fl-1);
+if (fr<>0)and(fl=0) then
+        writeln(fr,' ',lr+1);
+if (ll<>0)and(lr=0) then
+        writeln(ll,' ',fl-1);
+end.

@@ -1,0 +1,11 @@
+var
+        n,t,k,i,j:longint;
+begin
+readln(n,k);
+t:=(n*(n-1))div 2;
+if t>k then
+for i:=1 to n do
+        writeln(0,' ',i-1)
+else
+writeln('no solution');
+end.

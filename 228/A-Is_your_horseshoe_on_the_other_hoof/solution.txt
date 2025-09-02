@@ -1,0 +1,14 @@
+var s:array[1..4]of longint;
+i,ii,ans:longint;
+begin
+for i:=1 to 4 do
+        read(s[i]);
+for i:=1 to 4 do
+        for ii:=1 to 4 do
+                if (s[i]=s[ii])and(i<>ii)and(s[ii]<>0) then
+                begin
+                ans:=ans+1;
+                s[ii]:=0;
+                end;
+write(ans);
+end.

@@ -1,0 +1,38 @@
+var n,i,ii:integer;
+begin
+read(n);
+for i:=0 to n do
+begin
+        for ii:=0 to (n*2)-(i*2)-1 do
+                write(' ');
+        for ii:=0 to i  do
+        begin
+                write(ii);
+                if ii<>i then write(' ');
+        end;
+        if i<>0 then write(' ');
+        for ii:=i-1 downto 0 do
+        begin
+                write(ii);
+                if ii<>0 then write(' ');
+        end;
+        writeln;
+end;
+for i:=n-1 downto 0 do
+begin
+        for ii:=0 to (n*2)-(i*2)-1 do
+                write(' ');
+        for ii:=0 to i  do
+        begin
+                write(ii);
+                if ii<>i then write(' ');
+        end;
+        if i<>0 then write(' ');
+        for ii:=i-1 downto 0 do
+        begin
+                write(ii);
+                if ii<>0 then write(' ');
+        end;
+        if i<>0 then writeln;
+end;
+end.

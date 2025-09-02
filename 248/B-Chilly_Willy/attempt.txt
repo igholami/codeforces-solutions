@@ -1,0 +1,12 @@
+var n,i,ans:longint;
+begin
+readln(n);
+if n<3 then writeln(-1)
+else
+begin
+ans:=210;
+for i:=1 to n-3 do
+        ans:=ans*10;
+writeln(ans);
+end;
+end.

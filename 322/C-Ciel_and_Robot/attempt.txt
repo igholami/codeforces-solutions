@@ -1,0 +1,39 @@
+uses math;
+var
+        s:shortstring;
+        t:Array[-100..100,-100..100]of boolean;
+        l,a,b,i,j,x,r,y:longint;
+        ans:boolean;
+begin
+readln(a,b);
+readln(s);
+l:=length(s);
+t[0,0]:=true;
+for i:=1 to l do
+begin
+        if s[i]='L' then
+                dec(x);
+        if s[i]='R' then
+                inc(x);
+        if s[i]='U' then
+                inc(y);
+        if s[i]='D' then
+                dec(y);
+        t[x,y]:=true;
+end;
+if (x=0)and(y=0) then
+        r:=1;
+if (x=0)and(y<>0) then
+        r:=b div y;
+if (y=0)and(x<>0) then
+        r:=a div x;
+if (y<>0)and(x<>0) then
+        r:=min(a div x,b div y)-1;
+dec(a,r*x);
+dec(b,r*y);
+//writeln(a,b);
+if (a<=100)and(b<=100)and(a>=-100)and(b>=-100)and(t[a,b]) then
+        write('Yes')
+else
+        write('No');
+end.

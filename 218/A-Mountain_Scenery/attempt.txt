@@ -1,0 +1,34 @@
+type
+        ss=record
+         a:integer;
+         b:boolean;
+        end;
+var max,n,k,i:integer;
+a:array[1..100]of ss;
+begin
+readln(n,k);
+for i:=1 to n*2+1 do
+        read(a[i].a);
+ while k>0 do
+begin
+for i:=1 to n*2+1 do
+        if a[i].b=false then
+        begin
+                max:=i;
+                break;
+        end;
+for i:=max+1 to n*2 do
+        if (a[i].a>a[max].a)and(a[i].b=false) then max:=i;
+if (a[max].a-a[max+1].a>1)and(a[max].a-a[max-1].a>1) then
+begin
+        k:=k-1;
+        a[max].a:=a[max].a-1;
+        a[max].b:=true;
+end;
+end;
+for i:=1 to n*2+1 do
+begin
+        write(a[i].a);
+        if i<>n*2+1 then write(' ');
+end;
+end.

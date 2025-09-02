@@ -1,0 +1,22 @@
+var n,i,min,t:integer;
+a:array[1..100]of integer;
+begin
+read(n);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+        if a[1]=a[i] then t:=t+1;
+if t<>n then
+begin
+        min:=a[1];
+        for i:=2 to n do
+                if a[i]<min then min:=a[i];
+        for i:=1 to n do
+                if a[i]=min then a[i]:=101;
+        min:=1;
+        for i:=1 to n do
+                if a[i]<a[min] then min:=i;
+        write(a[min]);
+end
+else write('NO');
+end.

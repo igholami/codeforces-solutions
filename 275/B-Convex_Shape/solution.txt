@@ -1,0 +1,71 @@
+var ii,jj,n,m,i,j,c:longint;
+a:array[0..51] of shortstring;
+function isconect(x1,y1,x2,y2:longint):boolean;
+var i,j,ii,jj,l:longint;
+begin
+        isconect:=false;
+        if x1>x2 then
+        begin
+                l:=x1;
+                x1:=x2;
+                x2:=l;
+                l:=y1;
+                y1:=y2;
+                y2:=l;
+        end;
+        l:=0;
+        for i:=x1 to x2 do
+                if a[i,y2]='W' then l:=1;
+        if l=0 then
+        begin
+                if y1>y2 then
+                begin
+                        l:=0;
+                        for i:=y2 to y1 do
+                                if a[x1,i]='W' then l:=1;
+                        if l=0 then isconect:=true;
+                end
+                else
+                begin
+                        l:=0;
+                        for i:=y1 to y2 do
+                                if a[x1,i]='W' then l:=1;
+                        if l=0 then isconect:=true;
+                end;
+        end;
+        l:=0;
+        for i:=x1 to x2 do
+                if a[i,y1]='W' then l:=1;
+        if l=0 then
+        begin
+                if y1>y2 then
+                begin
+                        l:=0;
+                        for i:=y2 to y1 do
+                                if a[x2,i]='W' then l:=1;
+                        if l=0 then isconect:=true;
+                end
+                else
+                begin
+                        l:=0;
+                        for i:=y1 to y2 do
+                                if a[x2,i]='W' then l:=1;
+                        if l=0 then isconect:=true;
+                end;
+        end;
+end;
+  begin
+readln(n,m);
+for i:=1 to n do
+        readln(a[i]);
+for i:=1 to n do
+        for j:=1 to m do
+                for ii:=1 to n do
+                        for jj:=1 to m do
+                                if (a[i,j]='B')and(a[ii,jj]='B')and (isconect(i,j,ii,jj)=false) then
+                                        c:=1;
+if c=0 then
+        writeln('YES')
+else
+        writeln('NO');
+end.

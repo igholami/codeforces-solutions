@@ -1,0 +1,27 @@
+var
+        n,m,t,v,x,y,q,i,j,s:longint;
+        a:array[1..100000]of int64;
+begin
+read(n,m);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to m do
+begin
+        read(t);
+        if t=1 then
+        begin
+                read(v,x);
+                a[v]:=x-s;
+        end;
+        if t=2 then
+        begin
+                read(y);
+                inc(s,y);
+        end;
+        if t=3 then
+        begin
+                read(q);
+                writeln(a[q]+s);
+        end;
+end;
+end.

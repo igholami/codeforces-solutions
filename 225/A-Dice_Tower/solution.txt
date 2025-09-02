@@ -1,0 +1,13 @@
+var n,x,x2,i,t:longint;
+a,b:array[1..101]of longint;
+begin
+read(n,x);
+for i:=1 to n do
+        read(a[i],b[i]);
+x2:=7-x;
+for i:=1 to n do
+        if (a[i]=x)or(a[i]=x2)
+        or (b[i]=x)or(b[i]=x2) then t:=1;
+if t=1 then write('NO')
+else write('YES');
+end.

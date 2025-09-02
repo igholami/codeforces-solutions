@@ -1,0 +1,40 @@
+uses math;
+var
+        i,j,n,m,k,p,h:longint;
+        ans:int64;
+        t,l,r,c:array[1..100000]of longint;
+procedure d(e:longint);
+var i,s:longint;
+begin
+        if (p>=k) then
+        begin
+                ans:=min(ans,h);
+                Exit;
+        end;
+        if (e>m) then Exit;
+        d(e+1);
+        s:=0;
+        inc(h,c[e]);
+        for i:=l[e] to r[e] do
+        begin
+                if t[i]=0 then
+                        inc(s);
+                inc(t[i]);
+        end;
+        inc(p,s);
+        d(e+1);
+        dec(p,s);
+        for i:=l[e] to r[e] do
+                dec(t[i]);
+        dec(h,c[e]);
+ end;
+begin
+readln(n,m,k);
+for i:=1 to m do
+        read(l[i],r[i],c[i]);
+h:=0;
+ans:=100000000000000000;
+d(1);
+if ans = 100000000000000000 then writeln(-1) else
+writeln(ans);
+end.

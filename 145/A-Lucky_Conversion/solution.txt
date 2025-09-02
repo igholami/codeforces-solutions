@@ -1,0 +1,19 @@
+var n4,n7,i,l:longint;
+a,b:ansistring;
+begin
+readln(a);
+readln(b);
+l:=length(a);
+for i:=1 to l do
+begin
+        if (a[i]='4')and(b[i]='7') then inc(n4);
+        if (a[i]='7')and(b[i]='4') then inc(n7);
+end;
+if n4<n7 then
+begin
+        i:=n4;
+        n4:=n7;
+        n7:=i;
+end;
+writeln(n7+(n4-n7));
+end.

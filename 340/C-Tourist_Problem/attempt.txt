@@ -1,0 +1,59 @@
+var
+        a:array[0..100000]of longint;
+        b:Array[0..100000]of longint;
+        n,i,j,sum:longint;
+        ans:int64;
+        t:boolean;
+ procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]<q do inc(i);
+                while a[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+end;
+qsort(1,n);
+for i:=1 to n do
+begin
+        b[i-1]:=a[i]-a[i-1];
+end;
+for i:=1 to n-1 do
+        inc(sum,b[i]*i);
+for i:=n downto 1 do
+begin
+        inc(ans,4*sum);
+        dec(sum,b[i-1]*(i-1));
+end;
+for i:=1 to n do
+        inc(ans,a[i]*2);
+n:=(n*(n-1));
+for i:=trunc(sqrt(n)) downto 1 do
+begin
+        if (n mod i=0)and(ans mod (n div i)=0)and(n mod (n div i)=0) then
+        begin
+                t:=true;
+                break;
+        end;
+        if (ans mod i=0)and(n mod i=0) then
+                break;
+end;
+if t then
+writeln(ans div (n div i),' ',i)
+else
+writeln(ans div i,' ',n div i);
+end.

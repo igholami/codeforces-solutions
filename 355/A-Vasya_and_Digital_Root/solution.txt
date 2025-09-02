@@ -1,0 +1,15 @@
+var
+        n,i,k:longint;
+begin
+readln(n,k);
+if k=0 then
+begin
+        if n=1 then write(0) else write('No solution');
+        exit;
+end;
+write(k);
+for i:=2 to n do
+begin
+        write(0);
+end;
+end.

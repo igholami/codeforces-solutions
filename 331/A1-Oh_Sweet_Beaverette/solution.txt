@@ -1,0 +1,48 @@
+var
+        a:array[0..300001]of longint;
+        t:array[0..300001]of boolean;
+        ans,sum,r,k,m:int64;
+        y,i,n,j:longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        inc(sum,a[i]);
+end;
+ans:=-1000000000000000000;
+for i:=1 to n-1 do
+begin
+        dec(sum,a[i-1]);
+        r:=sum;
+        for j:=n downto i+1 do
+        begin
+                dec(sum,a[j+1]);
+                m:=0;
+                for y:=i+1 to j-1 do
+                        if a[y]<0 then
+                                inc(m,a[y]);
+                if (a[i]=a[j])and(sum-m>ans) then
+                begin
+                        ans:=sum-m;
+                        for y:=1 to n do
+                        begin
+                                t[y]:=false;
+                        end;
+                        for y:=i+1 to j-1 do
+                                if a[y]<0 then
+                                        t[y]:=true;
+                        for y:=1 to i-1 do
+                                t[y]:=true;
+                        for y:=n downto j+1 do
+                                t[y]:=true;
+                end;
+        end;
+        sum:=r;
+end;
+for i:=1 to n do
+        if t[i] then inc(k);
+writeln(ans,' ',k);
+for i:=1 to n do
+        if t[i] then write(i,' ');
+end.

@@ -1,0 +1,54 @@
+var n,mm,i,aa,bb,ta,gb,tb,ga:longint;
+sa,sb,bazande:char;
+a,b:array[1..1000]of char;
+baz:array[1..1000000]of char;
+begin
+readln(n);
+readln(a);
+readln(b);
+  {n:=7;
+a:='RPS';
+b:='RSPP';}
+  ta:=1;
+while a[ta]<>char(0) do
+        ta:=ta+1;
+  tb:=1;
+while b[tb]<>char(0) do
+        tb:=tb+1;
+ ta:=ta-1;
+tb:=tb-1;
+mm:=ta*tb;
+ for i:=1 to mm do
+begin
+        aa:=i mod ta;
+        bb:=i mod tb;
+        if aa=0 then aa:=ta;
+        if bb=0 then bb:=tb;
+        sa:=a[aa];
+        sb:=b[bb];
+          if ((sa='R')and(sb='S'))
+        or ((sa='S')and(sb='P'))
+        or ((sa='P')and(sb='R')) then
+        begin
+                gb:=gb+1;
+                baz[i]:='b';
+        end;
+          if ((sb='R')and(sa='S'))
+        or ((sb='S')and(sa='P'))
+        or ((sb='P')and(sa='R')) then
+        begin
+                ga:=ga+1;
+                baz[i]:='a';
+        end;
+end;
+ gb:=gb*(n div mm);
+ga:=ga*(n div mm);
+ if n mod mm>0 then
+for i:=1 to n mod mm do
+begin
+        bazande:=baz[i];
+         if bazande='b' then gb:=gb+1;
+        if bazande='a' then ga:=ga+1;
+end;
+write(ga,' ',gb);
+end.

@@ -1,0 +1,33 @@
+uses math;
+var n,t,i,ans:longint;
+a:array[0..100000]of longint;
+function Book(r:longint):longint;
+var p,i,j,s:longint;
+begin
+        i:=r;
+        j:=n;
+        s:=0;
+        while i<=j do
+        begin
+                p:=(i+j) div 2;
+                if a[p]-a[r-1]<=t then
+                begin
+                        s:=p;
+                        i:=p+1;
+                end;
+                if a[p]-a[r-1]>t then
+                        j:=p-1;
+        end;
+        book:=s-r+1;
+end;
+begin
+readln(n,t);
+for i:=1 to n do
+begin
+        read(a[i]);
+        inc(a[i],a[i-1]);
+end;
+for i:=1 to n do
+        if ans<book(i) then ans:=book(i);
+write(ans);
+end.

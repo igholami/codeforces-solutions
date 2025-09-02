@@ -1,0 +1,11 @@
+var x,n,m:longint;
+begin
+readln(n,m);
+if n>m then
+begin
+        x:=n;
+        n:=m;
+        m:=x;
+end;
+write((m-n)+(n-1),' ',n);
+end.

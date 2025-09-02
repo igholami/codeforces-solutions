@@ -1,0 +1,21 @@
+var i,l,m:longint;
+s:ansistring;
+c:char;
+begin
+readln(s);
+l:=length(s);
+for i:=1 to l do
+begin
+        if s[i]='x' then inc(m);
+        if s[i]='y' then dec(m);
+end;
+if m>0 then
+        c:='x'
+else
+begin
+        c:='y';
+        m:=-m;
+end;
+for i:=1 to m do
+        write(c);
+end.

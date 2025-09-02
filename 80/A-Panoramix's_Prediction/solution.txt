@@ -1,0 +1,14 @@
+var n,m,i,p,s,ii,o:longint;
+begin
+readln(n,m);
+for i:=n+1 to m do
+begin
+        s:=0;
+        for ii:=1 to i do
+                if i mod ii=0 then inc(s);
+        if s=2 then inc(p);
+        if (i=m)and(s=2) then inc(o);
+end;
+if (o=1)and(p=1) then writeln('YES')
+else writeln('NO');
+end.

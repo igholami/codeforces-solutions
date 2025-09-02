@@ -1,0 +1,23 @@
+var i,n,p,s,p2,s2:longint;
+a:ansistring;
+begin
+readln(a);
+n:=length(a);
+for i:=1 to n do
+begin
+        if a[i]='-' then inc(s);
+        if a[i]='+' then inc(s2);
+        if (a[i]='+')or(n=i) then
+        begin
+                if s>p then p:=s;
+                s:=0;
+        end;
+        if (a[i]='-')or(n=i) then
+        begin
+                if s2>p2 then p2:=s2;
+                s2:=0;
+        end;
+end;
+if p2>p then p:=p2;
+writeln(p);
+end.

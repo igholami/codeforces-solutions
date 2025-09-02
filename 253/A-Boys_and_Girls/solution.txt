@@ -1,0 +1,14 @@
+var n,t,m,i:longint;
+begin
+assign(input,'input.txt'); reset(input);
+assign(output,'output.txt'); rewrite(output);
+read(n,m);
+for i:=1 to n-m do
+        write('B');
+t:=n;
+if m<t then t:=m;
+for i:=1 to t do
+        write('GB');
+for i:=1 to m-n do
+        write('G');
+end.

@@ -1,0 +1,30 @@
+var
+        c1,c2,a,aa,c3,c4,ans,suma,sumb,n,m:int64;
+        i:longint;
+begin
+read(c1,c2,c3,c4);
+read(n,m);
+for i:=1 to n do
+begin
+        read(a);
+        if a*c1>c2 then
+                aa:=c2
+        else
+                aa:=a*c1;
+        inc(suma,aa);
+end;
+for i:=1 to m do
+begin
+        read(a);
+        if a*c1>c2 then
+                aa:=c2
+        else
+                aa:=a*c1;
+        inc(sumb,aa);
+end;
+if suma>c3 then suma:=c3;
+if sumb>c3 then sumb:=c3;
+if sumb+suma>c4 then ans:=c4
+else ans:=sumb+suma;
+write(ans);
+end.

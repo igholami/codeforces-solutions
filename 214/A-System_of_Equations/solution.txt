@@ -1,0 +1,11 @@
+var n,m,a,b,c,i,max:integer;
+begin
+read(n,m);
+if n>m then max:=n
+else max:=m;
+for a:=0 to max do
+        for b:=0 to max do
+                if ((a*a)+b=n)and(a+(b*b)=m) then
+                        c:=c+1;
+write(c);
+end.

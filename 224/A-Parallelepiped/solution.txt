@@ -1,0 +1,14 @@
+var a,b,c,s1,ans,s2,s3,i,ii,m:integer;
+begin
+read(s1,s2,s3);
+for a:=1 to 10000 do
+begin
+        m:=((a*a)*s2) div s3;
+        if m=s1 then
+                break;
+end;
+c:=(s2*a) div s3;
+b:=s3 div a;
+ans:=(a+b+c)*4;
+writeln(ans);
+end.

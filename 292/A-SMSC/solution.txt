@@ -1,0 +1,21 @@
+var
+        t,c:array[1..1000]of longint;
+        n,i,j,s,ans,d,max:longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(t[i],c[i]);
+        inc(d,c[i])
+end;
+d:=c[1];
+max:=c[1];
+for i:=2 to n do
+begin
+        d:=d-(t[i]-t[i-1]);
+        if d<0 then d:=0;
+        inc(d,c[i]);
+        if d>max then max:=d;
+end;
+writeln(t[n]+d,' ',max);
+end.

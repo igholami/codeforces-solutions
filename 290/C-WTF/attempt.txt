@@ -1,0 +1,12 @@
+var
+        i,n,sum:longint;
+        a:array[1..10]of longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        inc(Sum,a[i]);
+end;
+writeln(sum/n:0:4);
+end.

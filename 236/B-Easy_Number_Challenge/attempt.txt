@@ -1,0 +1,22 @@
+var ans,a,b,c,i,ii,iii:longint;
+function tm(a:longint):longint;
+var y,i,n:integer;
+begin
+        y:=0;
+        n:=round(sqrt(a));
+        for i:=1 to n do
+                if a mod i = 0 then
+                begin
+                        inc(y);
+                        if a div i<>i then inc(y);
+                end;
+        tm:=y;
+end;
+begin
+readln(a,b,c);
+for i:=1 to a do
+        for ii:=1 to b do
+                for iii:=1 to c do
+                        ans:=ans+tm(i*ii*iii);
+writeln(ans);
+end.

@@ -1,0 +1,5 @@
+var n:longint;
+begin
+readln(n);
+writeln(3*(n*2)div 4)
+end.

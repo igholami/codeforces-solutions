@@ -1,0 +1,25 @@
+var n,k,i,o:longint;
+a:array[1..1000000]of longint;
+begin
+readln(n,k);
+if (n div k<3) then
+        writeln(-1)
+else
+begin
+        o:=1;
+        for i:=1 to k*2 do
+        begin
+                a[i]:=o;
+                if i mod 2 =0 then inc(o);
+        end;
+        o:=1;
+        for i:=k*2+1 to n do
+        begin
+                a[i]:=o;
+                inc(o);
+                if o>k then o:=1;
+        end;
+        for i:=1 to n do
+                write(a[i],' ');
+end;
+end.

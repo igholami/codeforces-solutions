@@ -1,0 +1,27 @@
+var
+   a:array[1..1000]of char;
+   n,ta,k,i,ii,iii:integer;
+   t:array[1..26]of integer;
+begin
+readln(k);
+readln(a);
+ta:=1;
+while a[ta]<>chr(0) do
+begin
+        ta:=ta+1;
+end;
+ta:=ta-1;
+for i:=1 to ta do
+        inc(t[ord(a[i])-96]);
+for i:=1 to 26 do
+        if t[i] mod k <> 0 then n:=1;
+if n=1 then
+        write(-1)
+else
+begin
+        for i:=1 to k do
+                for ii:=1 to 26 do
+                        for iii:=1 to t[ii] div k do
+                                write(chr(ii+96));
+end;
+end.

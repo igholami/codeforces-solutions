@@ -1,0 +1,17 @@
+var n,i,l:longint;
+t:boolean;
+a:ansistring;
+begin
+readln(a);
+l:=length(a);
+for i:=1 to l do
+        if a[i]='0' then
+        begin
+                a[i]:=chr(0);
+                t:=true;
+                break;
+        end;
+if t=false then a[l]:=chr(0);
+for i:=1 to l do
+        if a[i]<>chr(0) then write(a[i]);
+end.

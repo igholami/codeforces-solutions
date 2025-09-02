@@ -1,0 +1,19 @@
+var n,ans,i,j:longint;
+a,k:array[1..100000]of longint;
+c:array[0..15]of longint;
+begin
+ readln(n);
+for i:=1 to n do
+        read(k[i],a[i]);
+c[0]:=1;
+for i:=1 to 15 do
+        c[i]:=c[i-1]*4;
+for i:=1 to n do
+begin
+        for j:=1 to 15 do
+                if c[j]>=a[i] then
+                        break;
+        if k[i]+j>ans then ans:=k[i]+j;
+end;
+writeln(Ans);
+end.

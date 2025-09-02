@@ -1,0 +1,37 @@
+var
+        a:shortstring;
+        a1,a4,i,j,l:longint;
+        ans:boolean;
+begin
+ans:=true;
+readln(a);
+l:=length(a);
+for i:=1 to l do
+begin
+        if a[i]='1' then
+        begin
+                a1:=1;
+                a4:=0;
+        end
+        else
+        if (a[i]='4')and(a1=1)then inc(a4)
+        else
+        if (a[i]='4')and(a1<>1)then
+        begin
+                ans:=false;
+                break;
+        end
+        else
+        if (a[i]<>'4')and(a[i]<>'1') then
+        begin
+                ans:=false;
+                break;
+        end;
+        if a4=2 then
+        begin
+                a4:=0;
+                a1:=0;
+        end;
+end;
+if ans then writeln('YES') else writeln('NO');
+end.

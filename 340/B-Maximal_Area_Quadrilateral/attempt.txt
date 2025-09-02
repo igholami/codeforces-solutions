@@ -1,0 +1,48 @@
+uses math;
+var
+        t:Array[1..300,1..300,1..300]of real;
+        x,y:array[1..100]of longint;
+        o,o2,n,i,j,k,p:longint;
+        m,m2,s,a,b,c,st,ans:real;
+begin
+readln(n);
+for i:=1 to n do
+        read(x[i],y[i]);
+for i:=1 to n do
+        for j:=i+1 to n do
+                for k:=j+1 to n do
+                begin
+                        a:=sqrt( sqr(x[i]-x[j])+sqr(y[i]-y[j]) );
+                        b:=sqrt( sqr(x[k]-x[j])+sqr(y[k]-y[j]) );
+                        c:=sqrt( sqr(x[i]-x[k])+sqr(y[i]-y[k]) );
+                        st:=sqrt( 1-sqr((a*a+b*b-c*c)/(2*a*b)) );
+                        s:=a*b*st;
+                        t[i,j,k]:=s;
+                        t[i,k,j]:=s;
+                        t[j,i,k]:=s;
+                        t[j,k,i]:=s;
+                        t[k,j,i]:=s;
+                        t[k,i,j]:=s;
+                end;
+for i:=1 to n do
+        for j:=i+1 to n do
+        begin
+                for o:=1 to n do
+                        if (o<>i)and(o<>j) then
+                                break;
+                for k:=1 to n do
+                        if t[i,j,o]<t[i,j,k] then
+                                o:=k;
+                m:=t[i,j,o];
+                for o2:=1 to n do
+                        if (o2<>i)and(o2<>j)and(o2<>o) then
+                                break;
+                for k:=1 to n do
+                        if (t[i,j,o2]<t[i,j,k])and(k<>o) then
+                                o2:=k;
+                m2:=t[i,j,o2];
+            //    writeln(i,' ',j,' ',o,' ',o2,' ',m/2+m2/2:0:6);
+                ans:=max(ans,m/2+m2/2);
+        end;
+writeln(ans:0:6);
+end.

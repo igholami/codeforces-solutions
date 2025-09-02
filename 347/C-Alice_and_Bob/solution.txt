@@ -1,0 +1,54 @@
+uses math;
+var
+        a,b:array[1..100]of longint;
+        p:array[1..1000000]of longint;
+        o,s,n,j,t,i,m,most:longint;
+procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=p[(random(r-l+1)+l)];
+        repeat
+                while p[i]<q do inc(i);
+                while p[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=p[i]; p[i]:=p[j]; p[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+ begin
+read(n);
+m:=2000000000;
+for i:=1 to n do
+begin
+        read(a[i]);
+        if a[i]<m then m:=a[i];
+        if a[i]>most then most:=a[i];
+end;
+s:=trunc(sqrt(m));
+for i:=1 to s do
+        if m mod i=0 then
+        begin
+                inc(t);
+                p[t]:=i;
+                if m div i<>i then
+                begin
+                        inc(t);
+                        p[t]:=m div i;
+                end;
+        end;
+qsort(1,t);
+for i:=t downto 1 do
+begin
+        o:=0;
+        for j:=1 to n do
+                if a[j] mod p[i]=0 then inc(o);
+        if o=n then break;
+end;
+//writeln(most div p[i]-n);
+if (most div p[i]-n) mod 2=1 then write('Alice') else write('Bob');
+end.

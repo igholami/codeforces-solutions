@@ -1,0 +1,13 @@
+var
+        n,i,ans:longint;
+        s:Ansistring;
+begin
+readln(n);
+readln(s);
+for i:=4 to length(s) do
+        if (i mod n=1)
+        and(s[i-1]=s[i-2])
+        and(s[i-2]=s[i-3]) THEN
+                INC(ANS);
+writeln(ans);
+end.

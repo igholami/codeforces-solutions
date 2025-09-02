@@ -1,0 +1,21 @@
+var n,i,s,j,t:integer;
+a:array[1..7] of integer;
+begin
+read(n);
+for i:=1 to 7 do
+begin
+        read(a[i]);
+        j:=j+a[i];
+end;
+s:=n mod j;
+if n mod j=0 then s:=j;
+for i:=1 to 7 do
+begin
+        t:=t+a[i];
+        if t>=s then
+        begin
+                write(i);
+                break;
+        end;
+end;
+end.

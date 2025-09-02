@@ -1,0 +1,33 @@
+var i,ans,n:longint;
+b,a:array[1..100000] of longint;
+procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]<q do inc(i);
+                while a[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+begin
+read(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        b[i]:=a[i];
+end;
+qsort(1,n);
+for i:=1 to n do
+        if a[i]<>b[i] then inc(ans);
+if ans mod 2 = 1 then inc(Ans);
+ans:=ans div 2;
+if ans>1 then writeln('NO') else writeln('YES');
+end.

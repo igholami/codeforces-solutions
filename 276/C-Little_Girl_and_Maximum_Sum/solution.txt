@@ -1,0 +1,61 @@
+var
+        n,q,z,x,t,i:longint;
+        max:int64;
+        l,r,a,b:array[1..200000]of int64;
+procedure qsortb(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=b[(random(r-l+1)+l)];
+        repeat
+                while b[i]<q do inc(i);
+                while b[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=b[i]; b[i]:=b[j]; b[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsortb(l,j);
+        if i<r then qsortb(i,r);
+end;
+ procedure qsorta(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]<q do inc(i);
+                while a[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsorta(l,j);
+        if i<r then qsorta(i,r);
+end;
+ begin
+readln(n,q);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to q do
+begin
+        read(x);
+        inc(l[x]);
+        read(x);
+        inc(r[x]);
+end;
+for i:=1 to n do
+begin
+        inc(t,l[i]);
+        inc(b[i],t);
+        dec(t,r[i]);
+end;
+qsorta(1,n);
+qsortb(1,n);
+for i:=1 to n do
+        max:=max+(a[i]*b[i]);
+writeln(max);
+end.

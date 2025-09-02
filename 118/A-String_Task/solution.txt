@@ -1,0 +1,21 @@
+var
+i,n:integer;
+s:string[101];
+begin
+readln(s);
+for i:=1 to ord(s[0]) do
+begin
+        if (s[i]<>'A')and(s[i]<>'a')
+        and(s[i]<>'O')and(s[i]<>'o')
+        and(s[i]<>'Y')and(s[i]<>'y')
+        and(s[i]<>'E')and(s[i]<>'e')
+        and(s[i]<>'U')and(s[i]<>'u')
+        and(s[i]<>'I')and(s[i]<>'i') then
+        begin
+                write('.');
+                n:=ord(s[i]);
+                if (n<=90)and(n>=65) then write(chr(n+32))
+                else write(s[i]);
+        end;
+end;
+end.

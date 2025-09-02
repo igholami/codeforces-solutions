@@ -1,0 +1,26 @@
+var
+        n,a,b,j,x,y:int64;
+        i:longint;
+        r:double;
+begin
+r:=100000000;
+readln(x,y,n);
+for i:=1 to n do
+begin
+        j:=round(x*i/y);
+        if (x*i/y=j-0.5) then j:=j-1;
+        if abs(x/y-j/i)<r then
+        begin
+                r:=abs(x/y-j/i);
+                a:=j;
+                b:=i;
+        end;
+        if (abs(x/y-j/i)=r)and(a>j) then
+        begin
+                r:=abs(x/y-j/i);
+                a:=j;
+                b:=i;
+        end;
+end;
+writeln(a,'/',b);
+end.

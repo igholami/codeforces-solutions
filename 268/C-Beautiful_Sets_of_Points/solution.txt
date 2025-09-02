@@ -1,0 +1,16 @@
+var n,m,i,ii,a,b,ans:longint;
+begin
+readln(n,m);
+if m>n then
+begin
+        writeln(n+1);
+        for i:=0 to n do
+                writeln(i,' ',m-i);
+end
+else
+begin
+        writeln(m+1);
+        for i:=0 to m do
+                writeln(n-i,' ',i);
+end;
+end.

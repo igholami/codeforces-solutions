@@ -1,0 +1,10 @@
+var
+        a,b,c,d,i,j:longint;
+        p1,p2:double;
+begin
+readln(a,b,c,d);
+p1:=a/b;
+p2:=c/d;
+p2:=p2*(1-p1);
+writeln(p1/(p1+p2):0:6);
+end.

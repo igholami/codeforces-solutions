@@ -1,0 +1,16 @@
+var n,i,k,s,ans,ii,a:longint;
+begin
+read(n,k);
+for i:=1 to n do
+begin
+        s:=0;
+        read(a);
+        while a>0 do
+        begin
+                if (a mod 10 = 7)or(a mod 10 = 4) then inc(s);
+                a:=a div 10;
+        end;
+        if s<=k then inc(ans);
+end;
+writeln(ans);
+end.

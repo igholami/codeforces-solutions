@@ -1,0 +1,9 @@
+var a,s,b,t,c,r,i,ii,ans:integer;
+begin
+read(a,b,c);
+for i:=1 to a-1 do
+        r:=r+i;
+t:=a-1;
+ans:=((b+t)*(c+t))-(r*2);
+write(ans);
+end.

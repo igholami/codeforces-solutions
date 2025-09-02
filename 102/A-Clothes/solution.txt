@@ -1,0 +1,32 @@
+var ans,n,m,i,ii,iii,x,y:longint;
+a:array[1..100,1..100]of boolean;
+p:array[1..100]of longint;
+t:boolean;
+begin
+ans:=1000000000;
+readln(n,m);
+for i:=1 to n do
+        read(p[i]);
+for i:=1 to m do
+begin
+        read(x,y);
+        a[x,y]:=true;
+        a[y,x]:=true;
+end;
+t:=true;
+for i:=1 to n do
+        for ii:=i+1 to n do
+                if a[i,ii] then
+                        for iii:=ii+1 to n do
+                        begin
+                                if a[ii,iii] and a[i,iii] and (p[i]+p[ii]+p[iii]<ans) then
+                                begin
+                                        t:=false;
+                                        ans:=p[i]+p[ii]+p[iii];
+                                end;
+                        end;
+if not t then
+        writeln(ans)
+else
+        writeln(-1);
+end.

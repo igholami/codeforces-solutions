@@ -1,0 +1,13 @@
+var a,b,i,n,min:longint;
+p:array[1..4]of longint;
+begin
+for i:=1 to 4 do
+        read(p[i]);
+read(a,b);
+min:=1;
+for i:=2 to 4 do
+        if p[i]<p[min] then min:=i;
+if p[min]>b then write(b-a+1) else
+if p[min]>a then write(p[min]-a) else
+write(0);
+end.

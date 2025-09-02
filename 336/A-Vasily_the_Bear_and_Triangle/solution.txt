@@ -1,0 +1,13 @@
+var
+        x,y,n:longint;
+begin
+readln(x,y);
+if (x>0)and(y>0) then
+        writeln(0,' ',x+y,' ',x+y,' ',0);
+if (x<0)and(y>0) then
+        writeln(x-y,' ',0,' ',0,' ',y-x);
+if (x<0)and(y<0) then
+        writeln(x+y,' ',0,' ',0,' ',x+y);
+if (x>0)and(y<0) then
+        writeln(0,' ',y-x,' ',x-y,' ',0);
+end.

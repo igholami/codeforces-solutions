@@ -1,0 +1,26 @@
+var n,b,i,ii,max,min:integer;
+j,li:real;
+a:array[1..100]of real;
+ans:array[1..100]of real;
+begin
+read(n,b);
+max:=1;
+for i:=2 to n do
+        if a[max]<=a[i] then max:=i;
+min:=1;
+for i:=2 to n do
+        if a[min]>a[i] then min:=i;
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+        j:=j+a[i];
+li:=(j+b)/n;
+if a[max]>a[min]+b then write(-1)
+else
+begin
+        for i:=1 to n do
+                ans[i]:=li-a[i];
+        for i:=1 to n do
+                writeln(ans[i]:0:6);
+end;
+end.

@@ -1,0 +1,18 @@
+var s,n,k,i,ii,x,y:longint;
+a:array[1..50]of longint;
+begin
+readln(n,k);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+        for ii:=i+1 to n do
+                if a[i]<a[ii] then
+                begin
+                        s:=a[i];
+                        a[i]:=a[ii];
+                        a[ii]:=s;
+                end;
+if k<=n then
+writeln(a[k],' ',a[k])
+else writeln(-1);
+end.

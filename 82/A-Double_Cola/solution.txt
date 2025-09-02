@@ -1,0 +1,22 @@
+var n,m,i,s,d,ans:longint;
+r:array[1..5]of string[7];
+begin
+read(n);
+s:=1;
+r[1]:='Sheldon';
+r[2]:='Leonard';
+r[3]:='Penny';
+r[4]:='Rajesh';
+r[5]:='Howard';
+while m<n do
+begin
+        m:=m+(s*5);
+        s:=s*2;
+end;
+s:=s div 2;
+m:=m-(s)*5;
+d:=n-m;
+ans:=d div s;
+if d mod s <>0 then ans:=ans+1;
+write(r[ans]);
+end.

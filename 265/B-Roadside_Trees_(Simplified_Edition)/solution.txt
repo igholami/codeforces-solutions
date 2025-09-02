@@ -1,0 +1,17 @@
+var n,i,ii,h,min:longint;
+a:Array[1..100000]of longint;
+b:array[1..100000]of boolean;
+begin
+readln(n);
+for i:=1 to n do
+        read(a[i]);
+inc(min,2*n-1+a[1]);
+h:=a[1];
+for i:=2 to n do
+begin
+        if a[i]>h then inc(min,a[i]-h);
+        if a[i]<h then inc(min,h-a[i]);
+        h:=a[i];
+end;
+writeln(min);
+end.

@@ -1,0 +1,30 @@
+var t,max,j,k,i,m:integer;
+a:array[1..12]of integer;
+begin
+readln(k);
+for i:=1 to 12 do
+begin
+        read(a[i]);
+        j:=j+a[i];
+end;
+m:=0;
+if j>=k then
+begin
+        while m<k do
+        begin
+                for i:=1 to 12 do
+                        if a[i]<>-1 then
+                        begin
+                        max:=i;
+                        break;
+                        end;
+                for i:=1 to 12 do
+                        if (a[max]<a[i]) and (a[i]<>-1) then max:=i;
+                m:=m+a[max];
+                a[max]:=-1;
+                t:=t+1;
+        end;
+write(t);
+end
+else write(-1);
+end.

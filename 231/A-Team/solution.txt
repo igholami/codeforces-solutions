@@ -1,0 +1,14 @@
+var n,t,ans,i,ii:longint;
+a:array[1..3]of longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[1],a[2],a[3]);
+        t:=0;
+        for ii:=1 to 3 do
+                if a[ii]=1 then inc(t);
+        if t>=2 then inc(ans);
+end;
+writeln(ans);
+end.

@@ -1,0 +1,54 @@
+var
+        a:Array[1..100]of shortstring;
+        ro,cl:array[1..100]of longint;
+        n,m,ans,j,i:longint;
+        b:boolean;
+begin
+readln(n);
+for i:=1 to n do
+        readln(a[i]);
+for i:=1 to n do
+begin
+        b:=false;
+        for j:=1 to n do
+                if a[i,j]='.' then
+                begin
+                        b:=true;
+                        break;
+                end;
+        if b=false then
+        begin
+                ans:=-1;
+                break;
+        end;
+        inc(m);
+        ro[m]:=i;
+        cl[m]:=j;
+end;
+if ans=-1 then
+begin
+m:=0;
+ans:=0;
+for i:=1 to n do
+begin
+        b:=false;
+        for j:=1 to n do
+                if a[j,i]='.' then
+                begin
+                        b:=true;
+                        break;
+                end;
+        if b=false then
+        begin
+                ans:=-1;
+                break;
+        end;
+        inc(m);
+        ro[m]:=j;
+        cl[m]:=i;
+end;
+end;
+if ans=-1 then writeln(-1) else
+for i:=1 to m do
+        writeln(ro[i],' ',cl[i]);
+end.

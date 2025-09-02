@@ -1,0 +1,20 @@
+var n,d,c,i,ii,jj,j:longint;
+a:array[1..4]of string[4];
+begin
+for i:=1 to 4 do
+        readln(a[i]);
+for i:=1 to 3 do
+        for j:=1 to 3 do
+        begin
+                c:=0;
+                d:=0;
+                for ii:=i to i+1 do
+                        for jj:=j to j+1 do
+                        begin
+                                if a[ii,jj]='#' then inc(c);
+                                if a[ii,jj]='.' then inc(d);
+                        end;
+                if (d>=3)or(c>=3) then n:=1;
+        end;
+if n=1 then writeln('YES') else writeln('NO');
+end.

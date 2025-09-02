@@ -1,0 +1,22 @@
+var
+n,k,l,c,d,p,nl,np:integer;
+ans,drink,friend,salt,limes:longint;
+function min(a,b,c:longint):longint;
+var i,m:longint;
+begin
+ if (a<b) then
+        m:=a
+ else
+        m:=b;
+ if m>c then m:=c;
+ min:=m;
+end;
+begin
+read(n,k,l,c,d,p,nl,np);
+friend:=n;
+drink:=k*l;
+limes:=c*d;
+salt:=p;
+ans:=min((drink div nl),(limes),(salt div np))div friend;
+write(ans);
+end.

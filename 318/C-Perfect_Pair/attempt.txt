@@ -1,0 +1,32 @@
+var
+        x,y,r,g,m,a,ans:int64;
+begin
+        readln(x,y,m);
+        if y<x then
+        begin
+                a:=x;
+                x:=y;
+                y:=a;
+        end;
+        r:=m-y;
+        while true do
+        begin
+                if r<=0 then
+                        break;
+                x:=x+y;
+                if y<x then
+                begin
+                        a:=x;
+                        x:=y;
+                        y:=a;
+                end;
+                r:=m-y;
+                if (x<=0)and(y<=0)  then
+                begin
+                        ans:=-1;
+                        break;
+                end;
+                inc(ans);
+        end;
+writeln(ans);
+end.

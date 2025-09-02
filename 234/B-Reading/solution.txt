@@ -1,0 +1,58 @@
+var n,i,ii,k:longint;
+a,b,c,d:array[0..1001]of integer;
+m:shortstring;
+ procedure qsort1(l,r:longint);
+var i,w,q,j:longint;
+begin
+i:=l; j:=r;
+q:=a[(random(r-l+1)+l)];
+repeat
+while a[i]<q do inc(i);
+while a[j]>q do dec(j);
+if i<=j then begin
+ w:=a[i]; a[i]:=a[j]; a[j]:=w;
+ w:=b[i]; b[i]:=b[j]; b[j]:=w;
+ inc(i); dec(j);
+end;
+until i>j;
+if l<j then qsort1(l,j);
+if i<r then qsort1(i,r);
+end;
+procedure qsort2(l,r:longint);
+var i,w,q,j:longint;
+begin
+i:=l; j:=r;
+q:=c[(random(r-l+1)+l)];
+repeat
+while c[i]<q do inc(i);
+while c[j]>q do dec(j);
+if i<=j then begin
+ w:=c[i]; c[i]:=c[j]; c[j]:=w;
+ inc(i); dec(j);
+end;
+until i>j;
+if l<j then qsort2(l,j);
+if i<r then qsort2(i,r);
+end;
+ begin
+assign(input,'input.txt'); reset(input);
+assign(output,'output.txt'); rewrite(output);
+read(n,k);
+for i:=1 to n do
+begin
+        read(a[i]);
+        b[i]:=i;
+end;
+qsort1(1,n);
+writeln(a[n-k+1]);
+for i:=1 to k do
+        c[i]:=b[i+(n-k)];
+qsort2(1,k);
+for i:=1 to k do
+begin
+        write(c[i]);
+        if i<>k then write(' ');
+end;
+close(output);
+close(input);
+end.

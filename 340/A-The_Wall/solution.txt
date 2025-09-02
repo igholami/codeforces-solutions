@@ -1,0 +1,16 @@
+uses math;
+var
+        i,x,y,a,b,bmm,kmm,ans:longint;
+begin
+readln(x,y,a,b);
+for i:= min(x,y) downto 1 do
+        if (x mod i=0)and(y mod i=0) then
+                break;
+kmm:=x*y div i;
+dec(b,b mod kmm);
+if a mod kmm<>0 then
+inc(a,kmm-a mod kmm);
+if a>b then write(0)
+else
+writeln((b-a) div kmm+1);
+end.

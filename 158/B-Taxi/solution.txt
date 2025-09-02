@@ -1,0 +1,25 @@
+var n,i,p:longint;
+s:array[1..100000] of byte;
+t:array[1..4]of longint;
+begin
+read(n);
+for i:=1 to n do
+begin
+        read(s[i]);
+        t[s[i]]:=t[s[i]]+1;
+end;
+p:=p+t[4];
+p:=p+t[3];
+t[1]:=t[1]-t[3];
+if t[1]<0 then t[1]:=0;
+p:=p+t[2] div 2;
+if t[2] mod 2<>0 then
+begin
+        p:=p+1;
+        t[1]:=t[1]-2;
+        if t[1]<0 then t[1]:=0;
+end;
+p:=p+ t[1] div 4;
+if t[1] mod 4 <>0 then p:=p+1;
+write(p);
+end.

@@ -1,0 +1,112 @@
+type
+        place=record
+                x:integer;
+                y:integer;
+               end;
+var
+        i,ii,n,m,k:integer;
+        xmin,xmax,ymin,ymax,mm,ux1,uy1,ux2,uy2:integer;
+        kk:array[1..105]of place;
+        nm:array[1..2000,1..2000]of boolean;
+begin
+read(n,m,k);
+for i:=1 to k do
+        read(kk[i].x,kk[i].y);
+for i:=1 to k do
+        begin
+                if n-kk[i].x>kk[i].x-1 then
+                begin
+                        xmin:=kk[i].x-1;
+                        xmax:=n-kk[i].x;
+                end
+                else
+                begin
+                        xmax:=kk[i].x-1;
+                        xmin:=n-kk[i].x;
+                end;
+                  if m-kk[i].y>kk[i].y-1 then
+                begin
+                        ymin:=kk[i].y-1;
+                        ymax:=m-kk[i].y;
+                end
+                else
+                begin
+                        ymax:=kk[i].y-1;
+                        ymin:=m-kk[i].y;
+                end;
+                if xmax<ymax then
+                        mm:=ymax
+                else
+                        mm:=xmax;
+                for ii:=1 to mm do
+                begin
+                        if ii>=xmin then
+                                ux1:=xmin
+                        else
+                                ux1:=ii;
+                        if ii>=xmax then
+                                ux2:=xmax
+                        else
+                                ux2:=ii;
+                        if ii>=ymin then
+                                uy1:=ymin
+                        else
+                                uy1:=ii;
+                        if ii>=ymax then
+                                uy2:=ymax
+                        else
+                                uy2:=ii;
+                        if nm[kk[i].x,kk[i].y]=false then
+                                break;
+                          if nm[kk[i].x-ux1,kk[i].y]=false then
+                                begin
+                                kk[i].x:=kk[i].x-ux1;
+                                break;
+                                end;
+                        if nm[kk[i].x,kk[i].y-uy1]=false then
+                                begin
+                                kk[i].y:=kk[i].y-uy1;
+                                break;
+                                end;
+                          if nm[kk[i].x,kk[i].y+uy2]=false then
+                                begin
+                                kk[i].y:=kk[i].y+uy2;
+                                break;
+                                end;
+                        if nm[kk[i].x+ux2,kk[i].y]=false then
+                                begin
+                                kk[i].x:=kk[i].x+ux2;
+                                break;
+                                end;
+                          if nm[kk[i].x-ux1,kk[i].y-uy1]=false then
+                                begin
+                                kk[i].y:=kk[i].y-uy1;
+                                kk[i].x:=kk[i].x-ux1;
+                                break;
+                                end;
+                          if nm[kk[i].x-ux1,kk[i].y+uy2]=false then
+                                begin
+                                kk[i].y:=kk[i].y+uy2;
+                                kk[i].x:=kk[i].x-ux1;
+                                break;
+                                end;
+                         if nm[kk[i].x+ux2,kk[i].y-uy1]=false then
+                                begin
+                                kk[i].y:=kk[i].y-uy1;
+                                kk[i].x:=kk[i].x+ux2;
+                                break;
+                                end;
+                         if nm[kk[i].x+ux2,kk[i].y+uy2]=false then
+                                begin
+                                kk[i].y:=kk[i].y+uy2;
+                                kk[i].x:=kk[i].x+ux2;
+                                break;
+                                end;
+                  end;
+                nm[kk[i].x,kk[i].y]:=true;
+        end;
+for i:=1 to k do
+begin
+        writeln(kk[i].x,' ',kk[i].y);
+end;
+end.

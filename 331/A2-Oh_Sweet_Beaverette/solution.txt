@@ -1,0 +1,91 @@
+var
+        c,a,b,d:array[0..300001]of int64;
+        t,w:array[0..300001]of boolean;
+        ans,k,min,max,m:int64;
+        f,l,i,n,j:longint;
+ procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]<q do inc(i);
+                while a[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        w:=c[i]; c[i]:=c[j]; c[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+ begin
+readln(n);
+a[n+1]:=-100000000000000;
+for i:=1 to n do
+ begin
+        read(a[i]);
+        c[i]:=i;
+        if a[i]<0 then
+        begin
+                w[i]:=true;
+                d[i]:=a[i];
+        end;
+        b[i]:=a[i];
+        inc(b[i],b[i-1]);
+        inc(d[i],d[i-1])
+end;
+qsort(1,n);
+i:=1;
+ans:=-1000000000000000000;
+while i<=n-1 do
+        if a[i]=a[i+1] then
+        begin
+                if c[i]<c[i+1] then
+                begin
+                        min:=i;
+                        max:=i+1;
+                end
+                else
+                begin
+                        min:=i+1;
+                        max:=i;
+                end;
+                for j:=i+2 to n+1 do
+                        if a[i]=a[j] then
+                        begin
+                                if c[min]>c[j] then min:=j;
+                                if c[max]<c[j] then max:=j;
+                        end
+                        else
+                        begin
+                                i:=j;
+                                break;
+                        end;
+                m:=d[c[max]-1]-d[c[min]];
+                if ans<b[c[max]]-b[c[min]-1]-m then
+                begin
+                        ans:=b[c[max]]-b[c[min]-1]-m;
+                        f:=c[min];
+                        l:=c[max];
+                end;
+        end
+        else inc(i);
+//writeln(f,' ',l);
+k:=(f-1)+(n-l);
+for i:=1 to f-1 do
+        t[i]:=true;
+for i:=l+1 to n do
+        t[i]:=true;
+for i:=f+1 to l-1 do
+        if w[i] then
+        begin
+                t[i]:=true;
+                inc(k);
+        end;
+writeln(ans,' ',k);
+for i:=1 to n do
+        if t[i] then write(i,' ');
+end.

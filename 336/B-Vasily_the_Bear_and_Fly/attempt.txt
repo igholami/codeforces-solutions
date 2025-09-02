@@ -1,0 +1,17 @@
+var
+        r,m,n:longint;
+        i,sum:double;
+begin
+readln(m,r);
+n:=m;
+sum:=2*r*m+(2*r+sqrt(2*r*r))*(m-1)*2;
+dec(m,2);
+i:=2*r+2*sqrt(2*r*r);
+while m>0 do
+begin
+        sum:=sum+(2*i);
+        i:=i+2*r;
+        dec(m);
+end;
+writeln(sum/(n*n):0:6);
+end.

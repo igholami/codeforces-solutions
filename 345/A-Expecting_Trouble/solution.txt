@@ -1,0 +1,27 @@
+with Ada.Float_Text_Io; 
+use Ada.Float_Text_Io;
+with Ada.Integer_Text_IO;
+use  Ada.Integer_Text_IO;
+with Ada.Text_IO,
+     Ada.Characters.Handling; 
+use  Ada.Text_IO,
+     Ada.Characters.Handling;
+ procedure main is
+    l:Natural;
+    i:integer;
+    p,t:float;
+    s:string(1..50); 
+ begin
+    Get_line(s,l);
+    Get(Item => p);
+    for i in 1..l loop
+      if  s(i)='1' then
+        t:=t+1.0;
+      end if;
+      if  s(i)='?' then
+        t := t + p;
+      end if;
+    end loop;
+    t:=t/float(l);
+    Put(Item => t, Fore => 1, Exp => 0);
+end main;

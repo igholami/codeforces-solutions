@@ -1,0 +1,35 @@
+var n,m,i,ii,a:longint;
+t:array[1..1000000]of longint;
+begin
+readln(n,m);
+a:=m div 2;
+if m mod 2 =1 then inc(a);
+while i<=n do
+begin
+        inc(i);
+        inc(ii);
+        t[i]:=a;
+        if ii mod 2 =1 then
+        begin
+                if m mod 2 =0 then
+                        inc(a,ii);
+                if m mod 2 =1 then
+                        dec(a,ii);
+        end;
+        if ii mod 2 =0 then
+        begin
+                if m mod 2 =0 then
+                        dec(a,ii);
+                if m mod 2 =1 then
+                        inc(a,ii);
+        end;
+        if (a<1)or(a>m) then
+        begin
+                a:=m div 2;
+                if m mod 2 =1 then inc(a);
+                ii:=0
+        end;
+end;
+for i:=1 to n do
+        writeln(t[i]);
+end.

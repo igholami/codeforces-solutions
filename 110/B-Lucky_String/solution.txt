@@ -1,0 +1,14 @@
+var
+i,n,s:longint;
+a:array[1..100000]of char;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        s:=i mod 4;
+        if s=0 then s:=4;
+        a[i]:=chr(s+96);
+end;
+for i:=1 to n do
+        write(a[i]);
+end.

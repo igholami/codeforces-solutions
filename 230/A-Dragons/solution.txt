@@ -1,0 +1,35 @@
+var max,t,s,n,i,r,ii,min,tf:longint;
+x,y:array[0..1001]of longint;
+begin
+read(s,n);
+r:=s;
+for i:=1 to n do
+        read(x[i],y[i]);
+for i:=1 to n do
+begin
+        min:=i;
+        for ii:=i+1 to n do
+                if x[min]>x[ii] then min:=ii;
+        if min<>i then
+        begin
+        t:=x[min];
+        x[min]:=x[i];
+        x[i]:=t;
+        t:=y[min];
+        y[min]:=y[i];
+        y[i]:=t;
+        end;
+end;
+for i:=1 to n do
+begin
+        if x[i]<r then
+                r:=r+y[i];
+        if x[i]>=r then
+        begin
+                tf:=1;
+                break;
+        end;
+end;
+if tf=0 then write('YES')
+else write('NO');
+end.

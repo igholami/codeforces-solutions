@@ -1,0 +1,56 @@
+var n,m,i,ii,ans:longint;
+a,b:Array[1..500,1..500]of longint;
+r,c:Array[1..500]of longint;
+p:array[1..1000000]of boolean;
+ function isprime(a:longint):boolean;
+var i,r:longint;
+begin
+        isprime:=true;
+        if a=1 then isprime:=false;
+        r:=trunc(sqrt(a));
+        for i:=2 to r do
+        begin
+                if a mod i=0 then
+                begin
+                        isprime:=false;
+                        break;
+                end;
+        end;
+end;
+ function prime(a:longint):longint;
+var i:longint;
+begin
+        for i:=a to 100010 do
+        begin
+                if p[i] then
+                begin
+                        prime:=i-a;
+                        break;
+                end;
+        end;
+end;
+ begin
+readln(n,m);
+for i:=1 to 100010 do
+        if isprime(i) then p[i]:=true;
+for i:=1 to n do
+        for ii:=1 to m do
+        begin
+                read(a[i,ii]);
+                b[i,ii]:=prime(a[i,ii]);
+        end;
+for i:=1 to n do
+begin
+        for ii:=1 to m do
+        begin
+                inc(r[i],b[i,ii]);
+                inc(c[ii],b[i,ii]);
+        end;
+end;
+ans:=r[1];
+for i:=2 to n do
+        if r[i]<ans then ans:=r[i];
+for i:=1 to m do
+        if c[i]<ans then ans:=c[i];
+writeln(Ans);
+end.

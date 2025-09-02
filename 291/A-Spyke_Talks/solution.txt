@@ -1,0 +1,24 @@
+var
+        a:array[1..1000]of longint;
+        n,i,ans,s,j:longint;
+begin
+readln(n);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n-1 do
+        if a[i]<>0 then
+        begin
+                s:=0;
+                for j:=i+1 to n do
+                        if a[i]=a[j] then
+                                inc(s);
+                 if s>1 then
+                begin
+                        ans:=-1;
+                        break;
+                end;
+                if s=1 then
+                        inc(ans);
+        end;
+writeln(ans);
+end.

@@ -1,0 +1,23 @@
+var
+        n,t5,t0,i,a:longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a);
+        if a=5 then
+                inc(t5);
+        if a=0 then
+                inc(t0);
+end;
+if t0=0 then writeln(-1)
+else
+begin
+        for i:=1 to (t5 div 9) * 9 do
+                write(5);
+        if t5 div 9=0 then write(0)
+        else
+        for i:=1 to t0 do
+                write(0);
+end;
+end.

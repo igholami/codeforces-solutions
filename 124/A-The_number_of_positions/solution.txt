@@ -1,0 +1,6 @@
+var i,a,b,n,ans:integer;
+begin
+readln(n,a,b);
+if ((a+1+b)>n) then b:=n-(a+1);
+write(b+1);
+end.

@@ -1,0 +1,19 @@
+const r:array [1..11]of shortstring = ('ABSINTH','BEER','BRANDY','CHAMPAGNE','GIN','RUM','SAKE','TEQUILA','VODKA','WHISKEY','WINE');
+var s:shortstring;
+a,i,n,m,o,ans,j:longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        o:=0;
+        readln(s);
+        val(s,a,m);
+        if (m=0)and(a<18) then inc(Ans);
+        if (m=1) then
+                for j:=1 to 11 do
+                        if s=r[j] then
+                                o:=1;
+        if o=1 then inc(Ans);
+end;
+writeln(ans);
+end.

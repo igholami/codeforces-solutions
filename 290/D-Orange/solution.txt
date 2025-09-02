@@ -1,0 +1,19 @@
+Var a,i,b:longint;
+s,t:Ansistring;
+r:char;
+begin
+readln(s);
+readln(a);
+for i:=1 to length(s) do
+        if ord(s[i])<91 then s[i]:=chr(ord(s[i])+(97-65));
+for b:=1 to length(s) do
+begin
+        r:=s[b];
+        if (ord(r)<a+97) then
+                t:=t+Chr(ord(r)-(97-65))
+        else
+                t:=t+r;
+end;
+for i:=1 to length(s) do
+        write(t[i]);
+end.

@@ -1,0 +1,12 @@
+var s:ansistring;
+i,r,l:longint;
+a:array[1..26]of longint;
+begin
+readln(s);
+l:=length(s);
+for i:=1 to l do
+        inc(a[ord(s[i])-96]);
+for i:=1 to 26 do
+        if a[i] mod 2 =1 then inc(r);
+if (r<=1)or((r-1) mod 2=0) then writeln('First') else writeln('Second');
+end.

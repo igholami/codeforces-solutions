@@ -1,0 +1,71 @@
+var
+   a:array[0..500001]of char;
+   n,k,i,c,s,s2,ii:longint;
+   m:real;
+   r:char;
+begin
+readln(n,k);
+readln(a);
+for i:=1 to n do
+        a[i]:=a[i-1];
+m:=n/2;
+if n>2 then
+for i:=1 to n-2 do
+begin
+        if a[i+1]='B' then r:='A'
+        else r:='B';
+        if (a[i]=a[i+1])and(a[i]=a[i+2]) then
+        begin
+                a[i+1]:=r;
+                c:=c+1;
+        end;
+end;
+s2:=1;
+for i:=1 to n do
+begin
+        if i mod 2 = 0 then
+                s:=n-s+1
+        else
+        begin
+                s:=s2;
+                s2:=s2+1;
+        end;
+        if (s=m)or(s=m+1) then
+        begin
+                for ii:=1 to k do
+                        if (chr(ii+64)<>a[s-1])and(chr(ii+64)<>a[s+1]) then
+                        begin
+                                r:=chr(ii+64);
+                                break;
+                        end;
+                if (a[s]=a[s+1])or(a[s]=a[s-1]) then
+                begin
+                        c:=c+1;
+                        a[s]:=r;
+                end;
+        end;
+        if s>m+1 then
+        begin
+                if a[s-1]='B' then r:='A'
+                else r:='B';
+                if a[s]=a[s-1] then
+                begin
+                        c:=c+1;
+                        a[s]:=r;
+                end;
+        end;
+        if s<m then
+        begin
+                if a[s+1]='B' then r:='A'
+                else r:='B';
+                if a[s]=a[s+1] then
+                begin
+                        c:=c+1;
+                        a[s]:=r;
+                end;
+        end;
+end;
+writeln(c);
+for i:=1 to n do
+        write(a[i]);
+end.

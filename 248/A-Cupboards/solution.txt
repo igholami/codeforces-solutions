@@ -1,0 +1,13 @@
+var n,ans,i,a,b,z1,o1,z2,o2:longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a,b);
+        if a=1 then inc(o1) else inc(z1);
+        if b=1 then inc(o2) else inc(z2);
+end;
+if z1<o1 then inc(ans,z1) else inc(ans,o1);
+if z2<o2 then inc(ans,z2) else inc(ans,o2);
+writeln(ans);
+end.

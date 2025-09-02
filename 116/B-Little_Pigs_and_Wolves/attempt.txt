@@ -1,0 +1,37 @@
+var n,m,i,ii,t:integer;
+a:array[0..11]of shortstring;
+begin
+readln(n,m);
+for i:=1 to n do
+        readln(a[i]);
+for i:=1 to n do
+        for ii:=1 to m do
+                if a[i][ii]='W' then
+                begin
+                        if a[i][ii-1]='P' then
+                        begin
+                                a[i][ii-1]:='.';
+                                t:=t+1;
+                                break;
+                        end;
+                        if a[i][ii+1]='P' then
+                        begin
+                                a[i][ii+1]:='.';
+                                t:=t+1;
+                                break;
+                        end;
+                        if a[i-1][ii]='P' then
+                        begin
+                                a[i][ii-1]:='.';
+                                t:=t+1;
+                                break;
+                        end;
+                        if a[i+1][ii]='P' then
+                        begin
+                                a[i][ii+1]:='.';
+                                t:=t+1;
+                                break;
+                        end;
+                end;
+write(t);
+end.

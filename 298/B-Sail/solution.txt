@@ -1,0 +1,28 @@
+var
+        t,ex,ey,i,x,y,ans:longint;
+        ch:char;
+begin
+ans:=-1;
+readln(t,x,y,ex,ey);
+if (x=ex)and(y=ey) then
+        ans:=0
+else
+for i:=1 to t do
+begin
+        read(ch);
+        if (x<ex)and(ch='E') then
+                inc(x);
+        if (x>ex)and(ch='W') then
+                dec(x);
+        if (y>ey)and(ch='S') then
+                dec(y);
+        if (y<ey)and(ch='N') then
+                inc(y);
+        if (y=ey)and(x=ex) then
+        begin
+                ans:=i;
+                break;
+        end;
+end;
+writeln(ans);
+end.

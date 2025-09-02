@@ -1,0 +1,9 @@
+var i,t:longint;
+s:string[19];
+begin
+read(s);
+for i:=1 to ord(s[0]) do
+        if (s[i]='4')or(s[i]='7') then t:=t+1;
+if (t=4) or (t=7) then write('YES')
+else write('NO');
+end.

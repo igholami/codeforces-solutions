@@ -1,0 +1,16 @@
+var n,m,i,ii:longint;
+a:array[1..8]of shortstring;
+begin
+for i:=1 to 8 do
+        readln(a[i]);
+for i:=1 to 8 do
+begin
+        n:=0;
+        for ii:=1 to 7 do
+                if a[i][ii]<>a[i][ii+1] then inc(n);
+        if n=7 then inc(m);
+end;
+if m=8 then writeln('YES')
+else
+        writeln('NO');
+end.

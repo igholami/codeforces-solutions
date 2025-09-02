@@ -1,0 +1,41 @@
+var
+        a:array[1..100000]of int64;
+        s,j,x,n,min:int64;
+        i:longint;
+begin
+readln(n,x);
+for i:=1 to n do
+        read(a[i]);
+min:=x;
+if min=0 then min:=n;
+i:=min-1;
+if i=0 then i:=n;
+s:=1;
+while s<n do
+begin
+        inc(s);
+        if a[i]<a[min] then min:=i;
+        dec(i);
+        if i=0 then i:=n;
+end;
+s:=a[min];
+for i:=1 to n do
+        dec(a[i],s);
+a[min]:=n*s;
+i:=min+1;
+if i>n then i:=1;
+s:=0;
+while (i<>x)and(min<>x) do
+begin
+        inc(s);
+        dec(a[i]);
+        inc(a[min]);
+        inc(i);
+        if i=n+1 then i:=1;
+end;
+dec(a[x]);
+inc(a[min]);
+for i:=1 to n do
+        write(a[i], ' ');
+end.
+end.

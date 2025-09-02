@@ -1,0 +1,56 @@
+var
+        e,q,n,k,i,j,s:longint;
+        r:boolean;
+        p,a,b:array[1..20000]of int64;
+function Point(z:longint):int64;
+var
+        i:longint;
+        s,q,r:int64;
+begin
+        s:=z-1;
+        if s=0 then
+        begin
+                point:=0;
+                exit;
+        end;
+        q:=(s-1)*(n-s)*a[s];
+        r:=p[s]+q;
+        q:=(z-1)*(n-z)*a[z];
+        point:=r-q+a[s]*(s-1);
+end;
+begin
+readln(n,k);
+for i:=1 to n do
+begin
+        read(a[i]);
+        b[i]:=i
+end;
+r:=true;
+s:=1;
+e:=n;
+while r do
+begin
+        dec(s);
+        q:=s;
+        for i:=s+1 to n do
+        begin
+                p[i]:=point(i);
+                if p[i]<k then
+                begin
+                        s:=i;
+                        break;
+                end;
+        end;
+        if s=q then r:=false
+        else
+        begin
+                writeln(b[i]);
+                for i:=s+1 to n do
+                begin
+                        a[i-1]:=a[i];
+                        b[i-1]:=b[i];
+                end;
+                dec(n);
+        end;
+end;
+end.

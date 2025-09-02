@@ -1,0 +1,19 @@
+var n,a,b,x,i,ii,s:longint;
+h:array[1..2000]of longint;
+begin
+read(n,a,b);
+for i:=1 to n do
+        read(h[i]);
+for i:=1 to n do
+        for ii:=i+1 to n do
+                if h[i]>h[ii] then
+                begin
+                        s:=h[i];
+                        h[i]:=h[ii];
+                        h[ii]:=s;
+                end;
+if h[b]=h[b+1] then
+        write(0)
+else
+        write(h[b]);
+end.

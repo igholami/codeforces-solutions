@@ -1,0 +1,22 @@
+var a,n,b,i,f,o,ii:longint;
+begin
+readln(a,b,n);
+for ii:=0 to 9 do
+begin
+        f:=(a*10)+ii;
+        if f mod b = 0 then
+        begin
+                o:=1;
+                a:=f;
+                break;
+        end;
+end;
+if o=1 then
+begin
+        write(a);
+        for i:=1 to n-1 do
+                write(0);
+end
+else
+        write(-1);
+end.

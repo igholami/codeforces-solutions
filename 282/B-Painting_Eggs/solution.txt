@@ -1,0 +1,31 @@
+var
+        a,g,sa,sg,d,ans,i,j,n,l:longint;
+        s:array[1..1000000]of char;
+function Qm(a:longint):longint;
+begin
+        if a<0 then a:=-a;
+end;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        Readln(a,g);
+        if qm(sa+a-sg)<qm(sa-(sg+g)) then
+        begin
+                inc(sa,a);
+                inc(l);
+                s[l]:='A';
+        end
+        else
+        begin
+                inc(sg,g);
+                inc(l);
+                s[l]:='G';
+        end;
+end;
+if (qm(sa-sg)>500) then
+        writeln(-1)
+else
+        for i:=1 to l do
+                write(s[i]);
+end.

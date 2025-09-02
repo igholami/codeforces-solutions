@@ -1,0 +1,9 @@
+var x,y,n,x1,x2,y1,y2:longint;
+begin
+readln(n,x1,y1,x2,y2);
+x:=x1+x2;
+if (n-x1)+(n-x2)<x then x:=(n-x1)+(n-x2);
+y:=y1+y2;
+if (n-y1)+(n-y2)<y then y:=(n-y1)+(n-y2);
+writeln(x+y);
+end.

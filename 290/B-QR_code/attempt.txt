@@ -1,0 +1,15 @@
+var
+        s:ansistring;
+        a,b,i:longint;
+begin
+read(a);
+str(a,s);
+a:=length(s);
+readln(b);
+str(b,s);
+b:=length(s);
+if b<a then
+        writeln(b-1)
+else
+        writeln(a-1);
+end.

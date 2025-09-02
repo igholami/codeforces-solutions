@@ -1,0 +1,22 @@
+var i,n,ii,o:longint;
+s:shortstring;
+a:array[0..9]of boolean;
+begin
+readln(n);
+for i:=n+1 to n+999 do
+begin
+        str(i,s);
+        for ii:=0 to 9 do
+                a[ii]:=false;
+        for ii:=1 to 4 do
+                a[ord(s[ii])-48]:=true;
+        o:=0;
+        for ii:=0 to 9 do
+                if a[ii] then inc(o);
+        if o=4 then
+        begin
+                writeln(i);
+                break;
+        end;
+end;
+end.

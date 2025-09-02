@@ -1,0 +1,22 @@
+uses math;
+var
+        i,j,k,n,ans,s:longint;
+        a:Array[1..100]of byte;
+begin
+        read(n);
+        for i:=1 to n do
+                read(a[i]);
+        for i:=1 to n do
+                for j:=i to n do
+                begin
+                        s:=0;
+                        for k:=i to j do
+                                if 1-a[k]=1 then inc(s);
+                        for k:=1 to i-1 do
+                                if a[k]=1 then inc(s);
+                        for k:=j+1 to n do
+                                if a[k]=1 then inc(s);
+                        ans:=max(ans,s);
+                end;
+        writeln(ans);
+end.

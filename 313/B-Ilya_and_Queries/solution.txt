@@ -1,0 +1,19 @@
+var
+        s:ansistring;
+        a:array[1..100000]of longint;
+        i,j,m,l,r:longint;
+begin
+readln(s);
+l:=length(s);
+for i:=2 to l do
+begin
+        a[i]:=a[i-1];
+        if s[i-1]=s[i] then inc(a[i]);
+end;
+readln(m);
+for i:=1 to m do
+begin
+        read(l,r);
+        writeln(a[r]-a[l]);
+end;
+end.

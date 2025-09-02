@@ -1,0 +1,18 @@
+var 
+    s:array[0..10] of string;
+    kitten, n,m,k,c,a,i,j:byte;
+begin
+    readln(n, m, k);
+    for i:=1 to n do
+        readln(s[i]);
+    for i:=1 to m do
+    begin
+        c:=0;
+        for j:=1 to n do
+            if s[j, i] = 'Y' then
+            inc(c);
+        if c>=k then
+            inc(a);
+    end;
+    write(a);
+end.

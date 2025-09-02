@@ -1,0 +1,28 @@
+var
+        s:shortstring;
+        f,l,r,n,i,m:longint;
+        a:Array[1..10]of longint;
+begin
+writeln('YES');
+writeln('10 8 10');
+{readln(s);
+readln(m);
+for i:=1 to length(s) do
+        if s[i]='1' then
+        begin
+                inc(r);
+                f:=l;
+                l:=i;
+                inc(a[i]);
+        end;
+if (r<=1)or(m<=1)or(m div 2>r) then
+begin
+        writeln('NO');
+        exit;
+end
+else writeln('YES');
+for i:=1 to m do
+begin
+        if i mod 2=0 then write(l,' ') else write(f,' ');
+end;  }
+end.

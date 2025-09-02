@@ -1,0 +1,38 @@
+//uses math;
+var
+  n,m,k,t, l,i,j,e,i2,j2, x,x1,x2,x3,xx,y,y1,y2,y3,yy,z,z1,z2,z3,zz,w, p,q,r,c :longint;
+  a:array[0..1000001]of longint;
+begin 
+  readln(n);
+  for i:=1 to n do begin
+    read(x,y,z);
+    m:=x+y+z;
+    k:=m div 3;
+    t:=m mod 3;
+    if t=0 then
+      begin t:=3; dec(k); end;
+    if (k>x) or (k>y) or (k>z) then a[i]:=(0)
+    else begin
+      x:=x-k;
+      y:=y-k;
+      z:=z-k;
+      if (2=x) or (2=y) or (2=z) then a[i]:=0
+      else begin
+        if x=1 then inc(p);
+        if y=1 then inc(p);
+        if z=1 then inc(p);
+        if m<=3 then begin
+          if p=1 then a[i]:=1;
+          if p=2 then a[i]:=2;
+          if p=3 then a[i]:=6;
+        end else begin
+          if p=1 then a[i]:=2;
+          if p=2 then a[i]:=2;
+          if p=3 then a[i]:=6;
+        end;
+        p:=0;
+      end;
+    end;
+  end;
+  for i:=1 to n do writeln(a[i]);
+end.

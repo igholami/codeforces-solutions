@@ -1,0 +1,11 @@
+var
+        n,k,i,ans,a,b:longint;
+begin
+readln(n,k);
+for i:=1 to n do
+begin
+        readln(a,b);
+        inc(ans,b-a+1);
+end;
+writeln((k-ans mod k)mod k);
+end.

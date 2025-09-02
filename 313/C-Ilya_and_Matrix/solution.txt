@@ -1,0 +1,41 @@
+var
+        i,j:longint;
+        r,q,s,ans:int64;
+        a,p:array[1..2000000]of int64;
+procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]>q do inc(i);
+                while a[j]<q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+begin
+readln(s);
+for i:=1 to s do
+        read(a[i]);
+qsort(1,s);
+q:=s;
+r:=1;
+for i:=s downto 1 do
+begin
+        if i = q div 4 then
+        begin
+                inc(r);
+                q:=q div 4;
+        end;
+        p[i]:=r;
+end;
+for i:=1 to s do
+        inc(ans,a[i]*p[i]);
+writeln(ans);
+end.

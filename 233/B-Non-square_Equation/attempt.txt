@@ -1,0 +1,34 @@
+var n,w,m:int64;
+x,t:longint;
+ function s(r:longint):longint;
+var i,a:longint;
+begin
+        i:=0;
+        a:=r;
+        while a<>0 do
+        begin
+                i:=i+a mod 10;
+                a:=a div 10;
+        end;
+        s:=i;
+end;
+ begin
+readln(n);
+m:=round((sqrt(4*n+23609)+153)/ 2);
+for x:=1 to m do
+begin
+        w:=(x*x);
+        if w<=n then
+        begin
+                w:=w+(s(x)*x);
+                if w=n then
+                begin
+                        t:=1;
+                        break;
+                end;
+        end;
+end;
+if t=0 then write(-1)
+else
+write(x);
+end.

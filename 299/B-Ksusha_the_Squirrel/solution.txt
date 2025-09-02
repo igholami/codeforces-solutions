@@ -1,0 +1,16 @@
+var
+        n,k,r,i,b,l:longint;
+        s:ansistring;
+begin
+readln(n,k);
+readln(s);
+l:=length(s);
+for i:=1 to n do
+begin
+        if s[i]='#' then inc(r);
+        if r>=k then
+                b:=1;
+        if s[i]='.' then r:=0;
+end;
+if b=1 then writeln('NO') else writeln('YES');
+end.

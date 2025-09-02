@@ -1,0 +1,12 @@
+var n,o,e,k,ans:int64;
+begin
+readln(n,k);
+e:=n div 2;
+o:=e;
+if n mod 2=1 then inc(o);
+if k<=o then
+        ans:=k*2-1
+else
+        ans:=(k-o)*2;
+writeln(ans);
+end.

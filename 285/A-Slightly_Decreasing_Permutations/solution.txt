@@ -1,0 +1,9 @@
+var
+        n,k,i:longint;
+begin
+read(n,k);
+for i:=1 to n-k-1 do
+        write(i,' ');
+for i:=n downto n-k do
+        write(i,' ');
+end.

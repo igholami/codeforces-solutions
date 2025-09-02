@@ -1,0 +1,13 @@
+var x,y,t,n,i,ii,j:longint;
+p,h:array[1..2]of longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        readln(t,x,y);
+        inc(h[t],y);
+        inc(p[t],x);
+end;
+if p[1]>=h[1] then writeln('LIVE') else writeln('DEAD');
+if p[2]>=h[2] then writeln('LIVE') else writeln('DEAD');
+end.

@@ -1,0 +1,33 @@
+var
+        a:Array[0..100000]of longint;
+        d:array[1..100000,0..30]of longint;
+        s,n,i,j,k:longint;
+        c:boolean;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        d[i,0]:=a[i];
+        for j:=1 to 30 do
+        begin
+                d[i,j]:=d[i,j-1]div 2;
+                if d[i,j]=0 then break;
+                d[i,j-1]:=d[i,j-1] mod 2;
+        end;
+end;
+for j:=30 downto 0 do
+begin
+        for i:=1 to n do
+                if d[i,j]=1 then
+                begin
+                        c:=true;
+                        inc(k);
+                end;
+        if c then break;
+end;
+s:=j;
+writeln(k);
+for i:=1 to n do
+        if d[i,j]=1 then write(a[i],' ');
+end.

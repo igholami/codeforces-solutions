@@ -1,0 +1,36 @@
+var
+        n,i,t,a,k,j,x,l,bb:longint;
+        Sum:int64;
+        p,c,b:array[1..20000000]of longint;
+begin
+readln(n);
+l:=1;
+for i:=1 to n do
+begin
+        read(t);
+        if t=1 then
+        begin
+                read(a,x);
+                inc(Sum,a*x);
+                if l<a then l:=a;
+                inc(b[a],x);
+        end;
+        if t=2 then
+        begin
+                Read(k);
+                inc(l);
+                inc(sum,k);
+                p[l]:=k;
+        end;
+        if (t=3) then
+        begin
+                dec(sum,p[l]);
+                p[l]:=0;
+                dec(sum,b[l]);
+                inc(b[l-1],b[l]);
+                b[l]:=0;
+                dec(l);
+        end;
+        writeln(Sum/l:0:6);
+end;
+end.

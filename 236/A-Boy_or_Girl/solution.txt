@@ -1,0 +1,11 @@
+var i,n:integer;
+s:shortstring;
+a:array[1..26]of boolean;
+begin
+readln(s);
+for i:=1 to length(s) do
+        a[ord(s[i])-96]:=true;
+for i:=1 to 26 do
+        if a[i] then inc(n);
+if n mod 2 = 0 then write('CHAT WITH HER!') else write('IGNORE HIM!');
+end.

@@ -1,0 +1,10 @@
+var n,i,a,s:longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a);
+        inc(s,a);
+end;
+if s mod n=0 then writeln(n) else writeln(n-1);
+end.

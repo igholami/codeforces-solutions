@@ -1,0 +1,27 @@
+var n,i,ii,max:longint;
+a,b:array[0..1001]of longint;
+begin
+read(n);
+for i:=1 to n do
+        read(a[i]);
+a[0]:=1000000;
+a[n+1]:=1000000;
+for i:=1 to n do
+begin
+        b[i]:=1;
+        for ii:=i downto 1 do
+        begin
+                if a[ii-1]>a[ii] then break;
+                inc(b[i]);
+        end;
+        for ii:=i to n do
+        begin
+                if a[ii+1]>a[ii] then break;
+                inc(b[i]);
+        end;
+end;
+max:=1;
+for i:=2 to n do
+        if b[i]>b[max] then max:=i;
+write(b[max]);
+end.

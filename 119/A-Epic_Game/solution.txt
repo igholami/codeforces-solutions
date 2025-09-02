@@ -1,0 +1,41 @@
+var m,ans,a,b,i,n,aa,bb:integer;
+ function gcd(a,b:integer):integer;
+var t,i,s:integer;
+begin
+ if a>b then
+ begin
+        s:=a;
+        a:=b;
+        b:=s;
+ end;
+ for i:=a downto 1 do
+        if (a mod i=0)and(b mod i=0) then
+        begin
+                s:=i;
+                break;
+        end;
+ gcd:=s;
+end;
+ begin
+read(a,b,n);
+m:=n;
+ans:=2;
+while m>=0 do
+begin
+        aa:=gcd(a,m);
+        m:=m-aa;
+        if m<0 then
+        begin
+                ans:=1;
+                break;
+        end;
+        bb:=gcd(b,m);
+        m:=m-bb;
+        if m<0 then
+        begin
+                ans:=0;
+                break;
+        end;
+end;
+write(ans);
+end.

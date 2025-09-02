@@ -1,0 +1,55 @@
+var i,j,l,r,n:longint;
+a:Array[1..30]of shortstring;
+b:array[1..30]of integer;
+c:array[1..26]of boolean;
+d:array[1..26,1..26]of boolean;
+e:array[1..26,1..26,1..26]of boolean;
+ function havesub:shortstring;
+var i,j,k:longint;
+begin
+        for i:=1 to n do
+                for j:=1 to b[i] do
+                begin
+                        c[ord(a[i,j])-96]:=true;
+                        if j<b[i] then
+                                d[ord(a[i,j])-96,ord(a[i,j+1])-96]:=true;
+                        if j<b[i]-1 then
+                                e[ord(a[i,j])-96,ord(a[i,j+1])-96,ord(a[i,j+2])-96]:=true;
+                end;
+        for i:=1 to 26 do
+                if c[i]=false then
+                begin
+                        havesub[0]:=#1;
+                        havesub[1]:=chr(i+96);
+                        exit;
+                end;
+        for i:=1 to 26 do
+                for j:=1 to 26 do
+                        if d[i,j]=false then
+                        begin
+                                havesub[0]:=#2;
+                                havesub[1]:=chr(i+96);
+                                havesub[2]:=chr(j+96);
+                                exit;
+                        end;
+        for i:=1 to 26 do
+                for j:=1 to 26 do
+                        for k:=1 to 26 do
+                                if d[i,j]=false then
+                                begin
+                                        havesub[0]:=#3;
+                                        havesub[1]:=chr(i+96);
+                                        havesub[2]:=chr(j+96);
+                                        havesub[3]:=chr(k+96);
+                                        exit;
+                                end;
+end;
+ begin
+readln(n);
+for i:=1 to n do
+begin
+        readln(a[i]);
+        b[i]:=length(a[i]);
+end;
+writeln(havesub);
+end.

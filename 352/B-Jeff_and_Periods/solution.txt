@@ -1,0 +1,29 @@
+var
+        n,i,ans:longint;
+        a,b,c,d,e:array[1..100000]of longint;
+begin
+read(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        b[a[i]]:=1;
+end;
+for i:=1 to n do
+begin
+        d[a[i]]:=i;
+        if c[a[i]]<>0 then
+        begin
+                if (e[a[i]]<>0)and(d[a[i]]-c[a[i]]<>e[a[i]]) then
+                        b[a[i]]:=0;
+                e[a[i]]:=d[a[i]]-c[a[i]];
+        end;
+        c[a[i]]:=d[a[i]];
+end;
+for i:=1 to 100000 do
+        if b[i]=1 then
+                inc(ans);
+writeln(ans);
+for i:=1 to 100000 do
+        if b[i]=1 then
+                writeln(i,' ',e[i]);
+end.

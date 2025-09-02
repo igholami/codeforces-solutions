@@ -1,0 +1,27 @@
+var
+        n,i,j:longint;
+        t:boolean;
+        a,b:array[1..100000]of longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        inc(b[a[i]]);
+end;
+for i:=1 to 100000 do
+        if b[i]<b[i+1] then
+        begin
+                t:=true;
+                break;
+        end;
+ if t then writeln(-1) else
+begin
+        writeln(b[1]);
+        for i:=1 to n do
+        begin
+                write(b[a[i]],' ');
+                dec(b[a[i]]);
+        end;
+end;
+end.

@@ -1,0 +1,65 @@
+var
+        n,n1,n2,n3,i,j,z,u,d:longint;
+        t:boolean;
+        a1,a2,a3,s,a:array[1..100]of longint;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(a[i]);
+        if a[i]<0 then inc(d);
+        if a[i]>0 then inc(u);
+        if a[i]=0 then inc(z);
+end;
+if d mod 2 = 0 then
+for i:=1 to n do
+        if a[i]<0 then
+        begin
+                s[i]:=3;
+                break;
+        end;
+dec(d);
+for i:=1 to n do
+        if s[i]=0 then
+        begin
+                if a[i]>0 then s[i]:=2;
+                if (a[i]<0) and (t=false) then
+                begin
+                        s[i]:=1;
+                        t:=true;
+                end
+                else
+                if (a[i]<0) and (t) then
+                        s[i]:=2;
+                if a[i]=0 then s[i]:=3;
+        end;
+for i:=1 to n do
+begin
+        if s[i]=1 then
+        begin
+                inc(n1);
+                a1[n1]:=a[i];
+        end;
+        if s[i]=2 then
+        begin
+                inc(n2);
+                a2[n2]:=a[i];
+        end;
+        if s[i]=3 then
+        begin
+                inc(n3);
+                a3[n3]:=a[i];
+        end;
+end;
+write(n1,' ');
+for i:=1 to n1 do
+        write(a1[i],' ');
+writeln;
+write(n2,' ');
+for i:=1 to n2 do
+        write(a2[i],' ');
+writeln;
+write(n3,' ');
+for i:=1 to n3 do
+        write(a3[i],' ');
+end.

@@ -1,0 +1,31 @@
+uses math;
+var
+ a:Array[1..10000]of longint;
+ i,j,ans,n,m:longint;
+procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]<q do inc(i);
+                while a[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+begin
+readln(n,m);
+for i:=1 to m do
+        read(a[i]);
+qsort(1,m);
+ans:=1000000000;
+for i:=1 to m-n+1 do
+        ans:=min(ans,a[i+n-1]-a[i]);
+writeln(ans);
+end.

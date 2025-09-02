@@ -1,0 +1,20 @@
+var n,m,i,ans,min,ii:integer;
+a:array[1..100]of integer;
+begin
+read(n,m);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to m do
+begin
+        for ii:=1 to n do
+                if a[ii]<0 then min:=ii;
+        if a[min]<0 then
+        begin
+                for ii:=1 to n do
+                        if (a[min]>a[ii])and(a[ii]<0) then min:=ii;
+                ans:=ans+(-a[min]);
+                a[min]:=1100;
+        end;
+end;
+write(ans);
+end.

@@ -1,0 +1,59 @@
+const
+        mm : array [1..12]of integer = (31,28,31,30,31,30,31,31,30,31,30,31);
+ var i,ii,t,l,m,d,y,iii,maxy,o,maxd,maxm:longint;
+a:array[2012..2015,1..12,1..31]of integer;
+s:ansistring;
+begin
+readln(s);
+l:=length(s);
+for i:=1 to l-9 do
+begin
+        d:=0;
+        y:=2010;
+        m:=0;
+        if (s[i]<>'-')and(s[i+1]<>'-')and(s[i+2]='-')and(s[i+3]<>'-')and(s[i+4]<>'-')and(s[i+5]='-')and(s[i+6]='2')and(s[i+7]='0')and(s[i+8]='1')and(s[i+9]<>'-') then
+        begin
+                for ii:=i+3 to i+4 do
+                begin
+                        t:=ord(s[ii])-48;
+                        m:=m+t;
+                        m:=m*10;
+                end;
+                m:=m div 10;
+                if (m<=12)and(m>=1) then
+                        begin
+                                t:=ord(s[i+9])-48;
+                                y:=y+t;
+                                if (t>=2)and(t<=5) then
+                                begin
+                                        for ii:=i to i+1 do
+                                        begin
+                                                t:=ord(s[ii])-48;
+                                                d:=d+t;
+                                                d:=d*10;
+                                        end;
+                                        d:=d div 10;
+                                        if (d<=mm[m])and(d>=1) then
+                                                inc(a[y,m,d]);
+                                end;
+                        end;
+                 end;
+        end;
+maxy:=2012;
+maxm:=1;
+maxd:=1;
+for i:=2012 to 2015 do
+        for ii:=1 to 12 do
+                for iii:=1 to 31 do
+                        if a[i,ii,iii]>a[maxy,maxm,maxd] then
+                        begin
+                                maxy:=i;
+                                maxm:=ii;
+                                maxd:=iii;
+                        end;
+if maxd<10 then write(0);
+write(maxd,'-');
+if maxm<10 then write(0);
+write(maxm,'-');
+write(maxy);
+end.

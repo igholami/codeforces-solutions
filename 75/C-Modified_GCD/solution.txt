@@ -1,0 +1,61 @@
+var m,a,t,b,n,i,ii,p:longint;
+l,h:array[1..10000]of integer;
+c:array[1..100000]of longint;
+ procedure qsort(l,r:longint);
+var i,w,q,j:longint;
+begin
+i:=l; j:=r;
+q:=c[(random(r-l+1)+l)];
+repeat
+while c[i]<q do inc(i);
+while c[j]>q do dec(j);
+if i<=j then begin
+ w:=c[i]; c[i]:=c[j]; c[j]:=w;
+ inc(i); dec(j);
+end;
+until i>j;
+if l<j then qsort(l,j);
+if i<r then qsort(i,r);
+end;
+ begin
+read(a,b);
+read(n);
+for i:=1 to n do
+        read(l[i],h[i]);
+if b>a then
+begin
+        i:=a;
+        a:=b;
+        b:=i;
+end;
+m:=trunc(sqrt(a));
+for i:=1 to m do
+begin
+        if (a mod i=0) then
+        begin
+                if (b mod i = 0) then
+                begin
+                        inc(p);
+                        c[p]:=i;
+                end;
+                if (b mod (a div i) = 0) then
+                begin
+                        inc(p);
+                        c[p]:=a div i;
+                end;
+        end;
+end;
+qsort(1,p);
+for i:=1 to n do
+begin
+        t:=0;
+        for ii:=p downto 1 do
+                if (c[ii]>=l[i])and(c[ii]<=h[i]) then
+                begin
+                        t:=1;
+                        writeln(c[ii]);
+                        break;
+                end;
+        if t=0 then writeln(-1);
+end;
+end.

@@ -1,0 +1,26 @@
+var n,i,ii,min,s,ans:longint;
+a:array[0..3001]of longint;
+begin
+readln(n);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+begin
+        min:=i;
+        for ii:=i+1 to n do
+                if a[ii]<a[min] then min:=ii;
+        if a[i]<>a[min] then
+        begin
+        s:=a[min];
+        a[min]:=a[i];
+        a[i]:=s;
+        end;
+end;
+for i:=0 to n do
+        if a[i]+1<>a[i+1] then
+        begin
+                ans:=a[i]+1;
+                break;
+        end;
+write(ans);
+end.

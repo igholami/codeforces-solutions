@@ -1,0 +1,46 @@
+var
+        max,l,la,lb,t1,i,j,r,t2:longint;
+        sa,sb:ansistring;
+begin
+readln(sa);
+readln(sb);
+la:=length(sa);
+lb:=length(sb);
+max:=-1;
+for i:=1 to lb do
+begin
+        r:=0;
+        if la-i+1>0 then
+        for j:=la downto la-i+1 do
+        begin
+                if sa[j]=sb[j-(la-i)] then
+                        inc(r)
+                else
+                        break;
+        end;
+        if r>max then max:=r
+end;
+l:=max;
+//writeln(l);
+for i:=1 to la-l do
+        if sa[i]='1' then inc(t1);
+for i:=la-l+1 to la do
+        if sa[i]='1' then inc(t2);
+//writeln(t1,' ',t2);
+for i:=l+1 to lb do
+begin
+        if (sb[i]='1') then
+        begin
+                if ((t1+t2) mod 2 = 1) then
+                        inc(t2)
+                else
+                begin
+                        inc(t2);
+                        dec(t1);
+                end;
+        end;
+        if (sb[i]='0')and((t1+t2) mod 2 = 1) then
+                dec(t1);
+end;
+if t1<0 then writeln('NO') else writeln('YES');
+end.

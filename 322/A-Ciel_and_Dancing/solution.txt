@@ -1,0 +1,10 @@
+var
+        n,m,i:longint;
+begin
+readln(n,m);
+writeln(m+n-1);
+for i:=1 to m do
+        writeln(1,' ',i);
+for i:=2 to n do
+        writeln(i,' ',m);
+end.

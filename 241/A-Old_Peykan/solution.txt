@@ -1,0 +1,38 @@
+var i,n,t,r,m,k,ii,j,l,max:longint;
+s,d:array[1..2001]of longint;
+ begin
+begin
+        read(m,k);
+        for i:=1 to m do
+                read(d[i]);
+        for i:=1 to m do
+                read(s[i]);
+        n:=0;
+        r:=0;
+        l:=0;
+        i:=1;
+        while i<=m do
+        begin
+                if l<>1 then
+                        r:=r+s[i];
+                if r>=d[i] then
+                begin
+                        n:=n+d[i];
+                        r:=r-d[i];
+                end
+                else
+                begin
+                        max:=i;
+                        for ii:=i-1 downto 1 do
+                                if s[ii]>s[max] then max:=ii;
+                        n:=n+k;
+                        r:=r+s[max];
+                        l:=1;
+                        continue;
+                end;
+                l:=0;
+                inc(i);
+        end;
+        writeln(n);
+end;
+end.

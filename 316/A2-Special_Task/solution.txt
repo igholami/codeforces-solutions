@@ -1,0 +1,32 @@
+VAR
+        a:array['A'..'J']of boolean;
+        s:ansistring;
+        ans:int64;
+        i,l,r,q,e:longint;
+begin
+readln(s);
+l:=length(s);
+r:=10;
+ans:=1;
+for i:=1 to l do
+begin
+        q:=ord(s[i]);
+        if (q>64)and(q<75)and(a[s[i]]=false) then
+        begin
+                if i=1 then ans:=ans*9
+                else
+                        ans:=ans*r;
+                dec(r);
+                a[s[i]]:=true;
+        end;
+        if q=63 then
+        begin
+                if i=1 then ans:=ans*9
+                else
+                        inc(e);
+        end;
+end;
+write(ans);
+for i:=1 to e do
+        write(0);
+end.

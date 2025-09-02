@@ -1,0 +1,51 @@
+var
+        a:Array[1..100,1..100]of boolean;
+        x,y:array[1..100]of longint;
+        v:array[1..100]of boolean;
+        n,i,j,f,e,t,o:longint;
+function dfs(b:longint; r:longint):longint;
+var i,s:longint;
+begin
+        s:=0;
+        if a[b,r] or (b=r)  then
+        begin
+                dfs:=1;
+                a[b,r]:=true;
+                a[r,b]:=true;
+                exit;
+        end;
+        v[b]:=true;
+        for i:=1 to o do
+                if (v[i]=false)and(a[b,i]) then
+                        s:=dfs(i,r);
+        dfs:=s;
+        if s=1 then
+        begin
+                a[b,r]:=true;
+                a[r,b]:=true;
+        end;
+        v[b]:=false;
+end;
+begin
+readln(n);
+for i:=1 to n do
+begin
+        read(t);
+        if t=1 then
+        begin
+                inc(o);
+                read(x[o],y[o]);
+                for j:=1 to o-1 do
+                        if ((x[o]>x[j])and(x[o]<y[j]))or((y[o]>x[j])and(y[o]<y[j]))or((x[j]>x[o])and(x[j]<y[o]))or((y[j]>x[o])and(y[j]<y[o])) then
+                        begin
+                                a[o,j]:=true;
+                                a[j,o]:=true;
+                        end;
+        end;
+        if t=2 then
+        begin
+                read(e,f);
+                if dfs(e,f)=1 then writeln('YES') else writeln('NO');
+        end;
+end;
+end.

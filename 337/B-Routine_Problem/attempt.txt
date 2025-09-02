@@ -1,0 +1,35 @@
+uses math;
+var
+        s,i,r1,r2,a,b,c,d,p,q:longint;
+begin
+readln(a,b,c,d);
+if a/c>b/d then
+begin
+        r1:=b*c*c;
+        r2:=a;
+end
+else
+begin
+        r1:=a*d*d;
+        r2:=b;
+end;
+s:=min(r1,r2);
+for i:=s downto 2 do
+        if (r1 mod i =0)and(r2 mod i =0) then
+        begin
+                r1:=r1 div i;
+                r2:=r2 div i;
+                break;
+        end;
+p:=r1;
+q:=c*d*r2;
+s:=min(q,p);
+for i:=s downto 1 do
+        if (q mod i =0)and(p mod i =0) then
+        begin
+                q:=q div i;
+                p:=p div i;
+                break;
+        end;
+writeln(q-p,'/',q);
+end.

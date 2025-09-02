@@ -1,0 +1,14 @@
+var n,i:integer;
+ans,p:array[1..100]of integer;
+begin
+read(n);
+for i:=1 to n do
+        read(p[i]);
+for i:=1 to n do
+        ans[p[i]]:=i;
+for i:=1 to n do
+begin
+        write(ans[i]);
+        if i<>n then write(' ');
+end;
+end.

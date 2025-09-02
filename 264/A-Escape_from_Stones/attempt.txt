@@ -1,0 +1,44 @@
+var n,i,ii:longint;
+a:Array[1..100000]of real;
+b:array[1..100000]of longint;
+r,l:real;
+s:ansistring;
+ procedure qsort(l,r:longint);
+var
+        i,j,s:longint;
+        q,w:real;
+begin
+        i:=l; j:=r;
+        q:=a[(random(r-l+1)+l)];
+        repeat
+                while a[i]<q do inc(i);
+                while a[j]>q do dec(j);
+                if i<=j then
+                begin
+                        w:=a[i]; a[i]:=a[j]; a[j]:=w;
+                        s:=b[i]; b[i]:=b[j]; b[j]:=s;
+                        inc(i); dec(j);
+                end;
+        until i>j;
+        if l<j then qsort(l,j);
+        if i<r then qsort(i,r);
+end;
+ begin
+readln(s);
+n:=length(s);
+l:=0;
+r:=1;
+for i:=1 to n do
+        b[i]:=i;
+for i:=1 to n do
+begin
+        a[i]:=(l+r)/2;
+        if s[i]='l' then
+                r:=a[i];
+        if s[i]='r' then
+                l:=a[i];
+end;
+qsort(1,n);
+for i:=1 to n do
+        writeln(b[i]);
+end.

@@ -1,0 +1,36 @@
+uses math;
+var
+        i,r,g,b,rr,gg,bb,ans:longint;
+        a:Array[0..2]of longint;
+        s:boolean;
+begin
+read(r,g,b);
+rr:=r; gg:=g; bb:=b;
+inc(ans,r div 3);
+r:=r mod 3;
+if (r=0)and(rr div 3<>0) then
+begin
+        r:=3;
+        inc(i);
+        dec(ans);
+end;
+inc(ans,g div 3);
+g:=g mod 3;
+if (g=0)and(gg div 3<>0) then
+begin
+        g:=3;
+        inc(i);
+        dec(ans);
+end;
+inc(ans,b div 3);
+b:=b mod 3;
+if (b=0)and(bb div 3<>0) then
+begin
+        b:=3;
+        inc(i);
+        dec(ans);
+end;
+//write(r,' ',g,' ',b);
+inc(ans,max(i,min(min(r,b),g)));
+writeln(ans);
+end.

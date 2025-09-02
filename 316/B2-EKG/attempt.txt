@@ -1,0 +1,75 @@
+var
+  myn,ans,myg,x,y,n,s,i,j,z:longint;
+  a,g,t:array[1..1000]of longint;
+  r,p,q:array[1..1000]of boolean;
+procedure d(a:longint);
+begin
+  if a>y then
+    begin
+      p[ans+myn]:=true;
+      q[ans+myn]:=true;
+      exit;
+    end;
+  if (a=myg)or(t[a]=1) then
+    begin
+     d(a+1);
+     exit;
+    end;
+  if (a<>myg)and(t[a]<>1) then
+    begin
+     d(a+1);
+     inc(ans,t[a]);
+     d(a+1);
+     dec(ans,t[a]);
+     exit;
+    end;
+end;
+begin
+readln(n,x);
+y:=0;
+for i:=1 to n do
+  read(a[i]);
+for i:=1 to n do
+  if a[i]<>0 then
+    r[a[i]]:=true;
+for i:=1 to n do
+  if r[i]=false then
+    begin
+      s:=i;
+      inc(y);
+      while a[s]<>0 do
+        begin
+          inc(t[y]);
+          g[s]:=y;
+          s:=a[s];
+        end;
+      g[s]:=y;
+      inc(t[y]);
+    end;
+myn:=1;
+while (a[x]<>0) do
+begin
+        inc(myn);
+        x:=a[x];
+end;
+myg:=g[x];
+for i:=1 to y do
+        if t[i]=1 then inc(z);
+if t[myg]=1 then dec(z);
+d(1);
+for i:=1 to n do
+  if q[i] then
+    begin
+        s:=i;
+        break;
+    end;
+for i:=s+1 to n do
+begin
+   if (i<=s+z)and(i>s) then
+    p[i]:=true;
+   if q[i]=true then
+    s:=i;
+end;
+for i:=1 to n do
+        if p[i] then writeln(i);
+end.

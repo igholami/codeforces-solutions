@@ -1,0 +1,41 @@
+var n,k,i,o,p,oo:longint;
+max:double;
+a:array[1..100000]of double;
+begin
+readln(n,k);
+for i:=1 to n do
+        read(a[i]);
+for i:=1 to n do
+begin
+        if a[i]<0 then inc(o);
+        if a[i]=0 then p:=i;
+        if a[i]>0 then break;
+end;
+if p=0 then oo:=o+1
+else oo:=o+2;
+for i:=1 to o do
+begin
+        a[i]:=-a[i];
+        dec(k);
+        if k=0 then break;
+end;
+if k>0 then k:=k mod 2;
+if k=1 then
+begin
+        if p=0 then
+        begin
+                if (oo<=n)and(o>=1)then
+                begin
+                        if a[oo]>a[o] then a[o]:=-a[o]
+                        else a[oo]:=-a[oo];
+                end;
+                if (oo<=n)and(o<1)then
+                        a[oo]:=-a[oo];
+                if (oo>n)and(o>=1)then
+                        a[o]:=-a[o];
+        end;
+end;
+for i:=1 to n do
+        max:=max+a[i];
+writeln(max:0:0);
+end.

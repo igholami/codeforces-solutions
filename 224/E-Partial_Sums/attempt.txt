@@ -1,0 +1,21 @@
+var n,k,m,m2,j,i,ii:longint;
+a,s:array[0..2000]of longint;
+ begin
+read(n,k);
+for i:=1 to n do
+        read(a[i]);
+j:=k*(k-1)div 2;
+for i:=1 to n do
+begin
+        m:=0;
+        for ii:=1 to i-1 do
+                m:=m+a[ii];
+        m2:=m-a[i-1];
+        s[i]:=a[i]+(k*m)+(j*m2);
+end;
+for i:=1 to n do
+begin
+        write(s[i] mod 1000000007);
+        if i<>n then write(' ');
+end;
+end.

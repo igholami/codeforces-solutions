@@ -1,0 +1,23 @@
+var
+t,n,i,max,m2,m:longint;
+a:array[0..10000,1..2]of longint;
+tt:array[1..10000]of longint;
+begin
+read(n);
+ for i:=1 to n-1 do
+begin
+        read(m,m2);
+        tt[m]:=tt[m]+1;
+end;
+  max:=1;
+for i:=2 to n do
+        if tt[i]>tt[max] then max:=i;
+writeln((n-1)-tt[max]);
+for i:=1 to n do
+        if tt[i]=tt[max] then
+        begin
+                if t<>0 then write(' ');
+                write(i);
+                t:=1;
+        end;
+end.

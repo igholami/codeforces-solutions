@@ -1,0 +1,27 @@
+var ans,n,k,l,r,p,q,s:int64;
+j,i:longint;
+begin
+readln(n,k);
+dec(k);
+ans:=-1;
+begin
+        l:=1;
+        r:=k+1;
+        while l<=r do
+        begin
+                q:=(l+r) div 2;
+                p:=1+((q+k)*(k-q+1))div 2;
+                if p>=n then
+                        s:=q;
+                if p>n then
+                        l:=q+1;
+                if p<n then
+                        r:=q-1;
+                if p=n then break;
+        end;
+end;
+if 1+((s+k)*(k-s+1))div 2>=n then
+        writeln(k-s+1)
+else
+        writeln(-1);
+end.

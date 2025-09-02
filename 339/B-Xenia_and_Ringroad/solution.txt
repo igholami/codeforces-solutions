@@ -1,0 +1,16 @@
+var
+        n,m,i,j:longint;
+        ans:int64;
+        a:Array[0..100000]of longint;
+begin
+readln(n,m);
+a[0]:=1;
+for i:=1 to m do
+        read(a[i]);
+for i:=1 to m do
+begin
+        if a[i]>a[i-1] then inc(ans,a[i]-a[i-1]);
+        if a[i]<a[i-1] then inc(ans,n-a[i-1]+a[i]);
+end;
+writeln(ans);
+end.

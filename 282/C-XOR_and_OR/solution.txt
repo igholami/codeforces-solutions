@@ -1,0 +1,18 @@
+var
+        lt,ls,i:longint;
+        s,t:ansistring;
+        r,st,tt:Boolean;
+begin
+readln(s);
+readln(t);
+ls:=length(s);
+lt:=length(t);
+if ls<>lt then r:=false else r:=true;
+for i:=1 to ls do
+        if s[i]='1' then
+                st:=true;
+for i:=1 to lt do
+        if t[i]='1' then
+                tt:=true;
+if r and (st=tt) then writeln('YES') else writeln('NO');
+end.

@@ -1,0 +1,9 @@
+var n,i,ans:longint;
+s:shortstring;
+begin
+readln(n);
+readln(s);
+for i:=1 to n-1 do
+        if s[i]=s[i+1] then inc(Ans);
+writeln(ans);
+end.
